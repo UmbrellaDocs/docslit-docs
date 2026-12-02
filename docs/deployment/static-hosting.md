@@ -155,6 +155,23 @@ Enable static website hosting on your S3 bucket and set `index.html` as the inde
 </wc-tab>
 </wc-tabs>
 
+## Redirects and headers by host
+
+Pattern redirects and the agent headers depend on files that only some hosts read.
+
+| Host | Pattern redirects | Headers |
+|---|---|---|
+| Netlify | Yes, from `_redirects` | Yes, from `_headers` |
+| Cloudflare Pages | Yes, from `_redirects` | Yes, from `_headers` |
+| Vercel | Yes, from `vercel.json` | Yes, from `vercel.json` |
+| GitHub Pages | No. Exact redirects still work through HTML redirect pages | No |
+
+Headers include `noindex` on `.md` files, the `Link` discovery header and `Content-Signal`. See [How agents read your site](../ai-and-agents/reading-agents#http-headers-and-discovery) and [Redirects](../customization/site-chrome#redirects).
+
+GitHub Pages runs Jekyll by default, which hides folders that start with a dot. The build writes an empty `.nojekyll` file so `.well-known/`, including `agent.json` and published skills, is served.
+
+If you set `basePath`, `.well-known/` sits under that subpath, where discovery tools that only check the domain root won't find it. See [the limitation on the skills page](../ai-and-agents/agent-skills#limitation-with-basepath).
+
 ## What gets deployed
 
 Every build produces these files:
@@ -170,7 +187,9 @@ Every build produces these files:
 | `llms.txt` | AI agent discovery index |
 | `llms-full.txt` | Complete docs as plain text |
 | `_middleware.js` | Content negotiation for AI agents (Cloudflare/Netlify) |
-| `vercel.json` | Clean URLs, redirects and the `.md` content type (Vercel) |
+| `vercel.json` | Clean URLs, redirects, and headers for `.md` files and agent discovery (Vercel) |
+| `_headers`, `_redirects` | Response headers and redirects (Netlify and Cloudflare Pages) |
+| `.nojekyll` | Makes GitHub Pages serve the `.well-known/` folder |
 | `.well-known/agent.json` | Machine-readable agent discovery |
 | `mcp-server.js` | MCP server for AI tool integration |
 | `pdf/` | Chapter, page, and full documentation PDFs (when built with `--pdf`) |

@@ -85,7 +85,7 @@ Every run prints a summary. This is the real output of importing the Mintlify fi
     ✗ installation.mdx:30 Component <Status> is not a known Mintlify/Fern component and has no DocsLit equivalent.
     ! components/layout.mdx:21 <Panel> (right-rail content) becomes a floating <wc-aside>; keep it near the top of the page.
     ! docs.json Analytics/integration "intercom" has no DocsLit equivalent.
-    ! docs.json Redirect "/old/:slug*" -> "/guides/:slug*" uses a wildcard/pattern, which DocsLit redirects do not support.
+    ! project Redirect "/old/*/page" -> "/guides" is not valid in DocsLit: a rest capture (*) must be the final segment.
 
   Validation of the result: 0 errors, 0 warnings
 ```
@@ -175,7 +175,7 @@ Work through `items` in order, then run `docslit validate --strict` and `docslit
 | `fern-api-snippet`, `fern-runnable-endpoint` | An API snippet component that renders from the Fern definition | Link to the generated API page, or paste an example |
 | `fern-codeblock-links`, `fern-if-products`, `fern-tab-language-sync` | A Fern feature with a different shape in DocsLit | Read the message for the fix |
 | `code-src-downloaded`, `code-src-url` | A Fern `<Code src>` URL was downloaded at import time, or could not be | Keep a copy in sync, or download the file into `snippets/` and use `file=` |
-| `redirect-wildcard` | A pattern redirect such as `/old/:slug*` | Add one entry per path under `redirects` |
+| `redirect-invalid` | A redirect that DocsLit's rules reject, such as a destination that uses a capture the source doesn't have | Add one explicit entry per path under `redirects` |
 | `integration-unsupported`, `fern-js`, `css-missing` | An analytics provider, script or stylesheet with no preset | Paste the vendor snippet into `head` |
 | `nav-versions` | Versions were converted to tabs or the default version only | Optionally move each version to a branch. See [Versioning](../customization/versioning). |
 | `nav-languages` | Only the first language was converted | Move each language into `docs.<locale>/`. See [Internationalization](../customization/i18n). |
@@ -193,7 +193,7 @@ Work through `items` in order, then run `docslit validate --strict` and `docslit
 
 - **Versions become tabs.** DocsLit versions are git branches. See [Versioning](../customization/versioning).
 - **Languages.** Only the first language is converted. See [Internationalization](../customization/i18n).
-- **Wildcard redirects** are skipped.
+- **Pattern redirects** are carried over, in the array form when needed. Rules that DocsLit rejects are skipped and reported as `redirect-invalid`.
 - **Custom JavaScript and custom React components** are reported, never converted.
 - **API snippet components** from Fern are replaced by pointers to the API reference.
 - **Login, role and group content** is removed.

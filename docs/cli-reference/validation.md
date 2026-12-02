@@ -31,7 +31,7 @@ Line numbers count from the first line of the file, including the frontmatter, s
 | Internal links | Error | Links to other pages must point to valid page slugs |
 | Asset references | Error | Markdown images and HTML `img` tags must point at an existing file, whether the path starts with `/`, `./`, `../` or is a bare relative path like `images/x.png`. `wc-image` and `wc-download` paths are not checked |
 | Code imports | Error | `file=` imports must find the file, region and line range. See [Import code from files](../writing-content/code-import) |
-| Page titles | Warning | Every page should have a title in its frontmatter |
+| Page titles | Warning | A page needs a `title` in its frontmatter or a `# ` heading. The warning fires only when it has neither |
 | Component tags | Warning | All wc-* tags must be built-in or defined in components/ |
 | Component markup | Error or warning | Unclosed, stray or malformed tags are errors. Unknown attributes, invalid attribute values, missing required attributes and bad nesting are warnings |
 | Math | Warning | Formulas that KaTeX cannot parse. The build prints the same warning |
@@ -42,6 +42,10 @@ Line numbers count from the first line of the file, including the frontmatter, s
 | OpenAPI | Error or warning | Spec and overlay files exist, `wc-endpoint ref` values exist, and every operation is documented |
 | Theme | Error or warning | The theme, palette, preset, `appearance`, `strict` and `radius` values must be valid, and a theme file must exist and parse. Typos get the nearest name. Explicit colors that fail WCAG AA contrast are warnings (`theme-low-contrast`). See [Palettes and brand colors](../customization/palettes-and-brand#check-your-theme) |
 | Icons | Warning | An `icon`, `icon-name`, `right-icon` or `wc-icon` name that exists in neither Lucide nor Font Awesome Free (`unknown-icon`), with the nearest known name |
+| Agent renditions | Warning | A `docs/<id>.agent.md` file needs a matching `<id>.md` (`agent-rendition-orphaned`). Fix: add the page, or delete the `.agent.md` file. See [Conditional content](../components/conditional-content#replace-a-whole-page-for-agents) |
+| Agent skills | Warning | Each `skills/<name>/SKILL.md` must have a valid `name` that matches its folder and a `description` of 1 to 1024 characters, and be 1 MiB or smaller (`skill-invalid`). Fix: follow the [naming rules](../ai-and-agents/agent-skills#naming-rules) |
+| Redirect patterns | Warning | A bad pattern, a rest capture that isn't last, or a destination that uses a capture the source lacks (`redirect-invalid`). Fix: use sources like `/old/:slug*` and capture only what the destination uses |
+| Redirect targets | Warning | An exact internal destination that isn't a known page or redirect source (`redirect-target-missing`). Fix: point it at an existing page or fix the path. See [Redirects](../customization/site-chrome#redirects) |
 | Navigation | Error or warning | Tabs, anchors, navbar links, the logo, layout settings and contextual options in `docslit.json`, and page keys such as `layout`, `toc_depth` and `tab` in frontmatter. See [Tabs and anchors](../customization/tabs-and-anchors#check-your-navigation) |
 
 ## Strict mode

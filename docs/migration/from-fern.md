@@ -123,7 +123,7 @@ Fern page frontmatter changes as follows:
 - **Fern Definition.** Only OpenAPI is converted. If the API is written in Fern Definition (`definition/*.yml`), no API pages are generated. Run `fern export openapi` and then `docslit openapi scaffold <spec>`.
 - **AsyncAPI, proto and Conjure specs** are not converted, and only one OpenAPI spec per project is supported.
 - **Custom JavaScript** from `js` in `docs.yml` is not carried over. Add a `<script>` to `head` if you still need it.
-- **Wildcard redirects** such as `/docs/legacy/:slug*` are skipped. Add one explicit redirect per path.
+- **Pattern redirects** such as `/docs/legacy/:slug*` are carried over. A rule that DocsLit rejects is skipped and reported as `redirect-invalid`. Add one explicit redirect per path for those. GitHub Pages ignores pattern redirects. See [Redirects](../customization/site-chrome#redirects).
 - **Code deep links.** `CodeBlock` `links` are dropped, and the block is kept without them.
 - **Code tooltips** are dropped and the code is rendered as plain code.
 - **Analytics providers** with no preset, such as Segment, are listed. Paste the snippet into `head`.

@@ -27,6 +27,10 @@ Set `sidebar` to the string `"auto"`:
 - Deeper folders become nested subgroups.
 - Folders with no pages, and any file or folder that starts with `_` or `.`, are skipped.
 
+## Start without a config file
+
+When a project has no `docslit.json`, DocsLit uses an automatic sidebar, the same as `"sidebar": "auto"`, and takes the site name from the folder name. Add a `docslit.json` later to set a name or an explicit sidebar. Commands that edit the config, such as `docslit new` and `docslit theme use`, need a real `docslit.json`.
+
 ## Generate one group
 
 Add `autogenerate` to a group in an otherwise explicit sidebar. Explicit pages come first, then the generated ones:

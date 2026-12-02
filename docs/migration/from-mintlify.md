@@ -135,7 +135,7 @@ The importer is honest about what it cannot convert. Each of these appears in `M
 
 - **Versions become tabs.** DocsLit versions are git branches. The default import makes one tab per Mintlify version in a single site. To get a version selector, split each version onto its own branch and configure `versions`. See [Versioning](../customization/versioning).
 - **Languages.** The first language is converted, and the pages of the others are kept as hidden pages. DocsLit uses a `docs.<locale>/` folder per language. See [Internationalization](../customization/i18n).
-- **Wildcard redirects.** Patterns such as `/old/:slug*` are skipped. Add one explicit redirect per path.
+- **Pattern redirects.** Patterns such as `/old/:slug*` are carried over. A rule that DocsLit rejects is skipped and reported as `redirect-invalid`. Add one explicit redirect per path for those. GitHub Pages ignores pattern redirects. See [Redirects](../customization/site-chrome#redirects).
 - **Custom JavaScript and React components.** A component with no DocsLit equivalent stays in the page inside a warning callout titled "Unconverted component", never dropped. Replace it with Markdown, a reusable snippet, or a [custom component](../customization/custom-components).
 - **Analytics and integrations without a preset** (such as Intercom) are listed. Paste the vendor's snippet into `head`.
 - **Content gated by login, roles or groups** cannot exist on a static site. It is removed and reported.

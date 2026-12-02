@@ -138,9 +138,42 @@ The release date, as free text. Boxed layout.
 <wc-field name="type" type="string">
 The change type badge: `added`, `changed`, `fixed`, `removed`, `deprecated` or `security`. Boxed layout.
 </wc-field>
+<wc-field name="id" type="string">
+The anchor id. Defaults to a slug of the label or date. See [Anchors](#entry-anchors).
+</wc-field>
+<wc-field name="rss-title" type="string">
+The entry's title in the page RSS feed. Defaults to `description`, then `label`, then `date`.
+</wc-field>
+<wc-field name="rss-description" type="string">
+A plain-text summary for the RSS feed. Defaults to a 300-character excerpt of the entry.
+</wc-field>
 </wc-fields>
 
-Pages whose id starts with `changelog/` or `blog/` also get RSS and Atom feeds. See [What's new](../changelog/whats-new) for a full example.
+### Entry anchors
+
+Every `wc-update` without an `id` gets one at build time from its label, or its date when it has no label. The id is lowercase, and runs of other characters become `-`, so "October 28, 2026" becomes `october-28-2026`. Duplicates on a page get `-2`, `-3` and so on.
+
+### Tag filters
+
+When a page has entries that use two or more distinct `tags`, DocsLit adds filter buttons above the first tagged entry. You don't configure them. Select one or more tags to show the entries that match any of them. Untagged entries are hidden while a filter is on, and **Clear** resets it. Tags match exactly, including case, so `Fix` and `fix` are different tags.
+
+### Per-page RSS feed
+
+When `url` is set in `docslit.json`, each page that has `wc-update` entries also gets a `<page>.rss.xml` file (RSS 2.0) and a `<link rel="alternate" type="application/rss+xml">` in its head. It's written for single-version sites and the default version of a versioned site.
+
+Each entry becomes one item, in page order:
+
+| Item field | Source |
+|---|---|
+| Title | `rss-title`, else `description`, else `label`, else `date` |
+| Link | The page URL plus `#` and the entry id |
+| `pubDate` | The label, or the date when there is no label, only if it contains a date with a 4-digit year. "October 28, 2026" qualifies and "1.4.0" doesn't. "Release 2026" counts as 1 January 2026 |
+| Categories | The entry's tags |
+| Description | `rss-description`, else a plain-text excerpt of the first 300 characters |
+
+This feed is separate from the site-level changelog and blog feed, which is built from page frontmatter.
+
+The site-level feed covers pages whose id starts with `changelog/` or `blog/`, which also get RSS and Atom feeds. See [What's new](../changelog/whats-new) for a full example.
 
 ## Copyable prompts
 

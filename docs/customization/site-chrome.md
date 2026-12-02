@@ -183,3 +183,53 @@ docslit deploy --github-pages
 ```
 
 You can also set frontmatter `redirect: /new-path` on a page. Builds emit meta-refresh stubs plus `_redirects` and `vercel.json` entries.
+
+### Array form
+
+The object form is always permanent. To set the status or use patterns, write `redirects` as an array. `permanent` defaults to `true`, which sends a 301. Set it to `false` for a 302.
+
+```json
+{
+  "redirects": [
+    { "source": "/beta", "destination": "/getting-started/introduction", "permanent": false }
+  ]
+}
+```
+
+### Pattern syntax
+
+A `source` can contain these patterns:
+
+| Pattern | Matches |
+|---|---|
+| `:name` | One path segment |
+| `:name*` | The rest of the path, which can be empty. It must be the last part of the source |
+| `*` | The rest of the path. It must be the last part of the source |
+
+A `destination` can reuse the captures with `:name`, `:name*`, `*`, or `:splat` for the rest of the path.
+
+This example moves a whole folder and keeps one page at its old place:
+
+```json
+{
+  "redirects": [
+    { "source": "/guides/legacy-setup", "destination": "/getting-started/quickstart" },
+    { "source": "/guides/:slug*", "destination": "/docs/:slug*" }
+  ]
+}
+```
+
+`/guides/legacy-setup` goes to the quickstart, and `/guides/auth/tokens` goes to `/docs/auth/tokens`. The exact rule wins because exact rules are written first.
+
+### How each host handles redirects
+
+- Exact rules get an HTML redirect page. Pattern rules don't.
+- `_redirects` (Netlify and Cloudflare Pages) lists exact rules first, then patterns. A rest capture is written as `*` and `:splat`. The status is 301, or 302 when `permanent` is `false`.
+- `vercel.json` writes a rest capture as `:splat*` and passes `permanent` through.
+- GitHub Pages ignores pattern redirects. The build prints a note when your config has them.
+
+See [Static hosting](../deployment/static-hosting#redirects-and-headers-by-host).
+
+### Validate checks
+
+`docslit validate` reports two codes. `redirect-invalid` means a bad pattern, a rest capture that isn't last, or a destination that uses a capture the source doesn't have. `redirect-target-missing` means an exact internal destination isn't a known page or redirect source. Validation understands `basePath`, version and locale prefixes. The build skips invalid rules with a warning.

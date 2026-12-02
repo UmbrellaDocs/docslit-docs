@@ -49,7 +49,37 @@ Submit this sitemap to Google Search Console and other search engines to improve
 
 ### Robots.txt
 
-The build generates a `robots.txt` file that allows all major search engines and AI crawlers by default. Its `Sitemap:` lines point at `sitemap.xml`, one for each version on a versioned site, with `basePath` applied. `llms.txt` stays at its well-known path and is not listed as a sitemap.
+The build writes a `robots.txt` file only when `url` is set in `docslit.json` and the sitemap isn't disabled. It has an `Allow: /` group for each of these user agents: `*`, `GPTBot`, `ChatGPT-User`, `OAI-SearchBot`, `ClaudeBot`, `Claude-User`, `Claude-SearchBot`, `PerplexityBot`, `Google-Extended`, `Applebot-Extended` and `CCBot`. Its `Sitemap:` lines point at `sitemap.xml`, one for each version on a versioned site, with `basePath` applied. `llms.txt` stays at its well-known path and is not listed as a sitemap.
+
+### Content signals
+
+Content signals tell crawlers how they may use your content. Set the ones you want under `agents.contentSignals`:
+
+```json filename="docslit.json"
+{
+  "agents": {
+    "contentSignals": {
+      "search": true,
+      "aiInput": true,
+      "aiTrain": false
+    }
+  }
+}
+```
+
+Every `robots.txt` group then gets this line:
+
+```text
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+```
+
+The build also sends the same value as a `Content-Signal` response header on every path, through `_headers` and `vercel.json`. Only the keys you set to `true` or `false` appear, always in the order `search`, `ai-input`, `ai-train`. Without this config there is no signal, and nothing defaults to yes.
+
+Signals declare your preferences. They don't block crawlers or enforce access.
+
+### Markdown copies
+
+The `.md` copy of each page is served with `X-Robots-Tag: noindex`, so search engines index the HTML page and not the Markdown. See [How agents read your site](../ai-and-agents/reading-agents#http-headers-and-discovery) for the agent headers.
 
 ## AI agent discovery
 

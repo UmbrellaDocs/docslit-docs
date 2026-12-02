@@ -10,6 +10,40 @@ readtime: 3 min read
 
 All notable changes to DocsLit, organized by release.
 
+## Unreleased
+
+<wc-update version="Unreleased" date="December 2026" type="added">
+**Agent discovery:** every static page links to its Markdown copy with `<link rel="alternate" type="text/markdown">`. Static hosts send `noindex` on `.md` files, a `Link` header that points at `llms.txt` and the skills index, and a `Content-Signal` header when you set `agents.contentSignals`. Negotiated Markdown carries `noindex` and a canonical `Link`. `agents.markdownFrontmatter` adds `title`, `description`, `url`, `updated` and `tokens` to the `.md` copies. The build writes `sitemap.md` and `changes.md`, and `llms.txt` ends with an `## Optional` section. `robots.txt` now has groups for `GPTBot`, `ChatGPT-User`, `OAI-SearchBot`, `ClaudeBot`, `Claude-User`, `Claude-SearchBot`, `PerplexityBot`, `Google-Extended`, `Applebot-Extended` and `CCBot`, and drops the retired `Claude-Web`. See [How agents read your site](../ai-and-agents/reading-agents) and [Search and SEO](../writing-content/search-and-seo#content-signals).
+</wc-update>
+
+<wc-update version="Unreleased" date="December 2026" type="added">
+**Agent renditions:** add `docs/<id>.agent.md` next to a page to replace what agents read, in `.md` copies, `llms-full.txt`, MCP results and content negotiation, while the web page and site search keep the normal page. It works per locale and per version, and `docslit validate` warns with `agent-rendition-orphaned` when no page matches. See [Conditional content](../components/conditional-content#replace-a-whole-page-for-agents).
+</wc-update>
+
+<wc-update version="Unreleased" date="December 2026" type="added">
+**Agent skills:** put skills in `skills/<name>/SKILL.md` and the build publishes them under `.well-known/agent-skills/` and the legacy `.well-known/skills/`, with a generated `skill.md` for your site. Readers install them with `npx skills add <url>`. Set `agents.skills` to `false` to turn it off, and `docslit validate` reports invalid skills as `skill-invalid`. See [Publish agent skills](../ai-and-agents/agent-skills).
+</wc-update>
+
+<wc-update version="Unreleased" date="December 2026" type="added">
+**Pattern redirects:** `redirects` accepts an array of `{ source, destination, permanent }` rules with `:name`, `:name*` and `*` patterns, and a 302 when `permanent` is `false`. The build writes them to `_redirects` and `vercel.json`, and `docslit validate` reports `redirect-invalid` and `redirect-target-missing`. `docslit import` from Mintlify and Fern now carries pattern redirects over instead of skipping them. See [Redirects](../customization/site-chrome#redirects) and [Static hosting](../deployment/static-hosting#redirects-and-headers-by-host).
+</wc-update>
+
+<wc-update version="Unreleased" date="December 2026" type="added">
+**Zero-config projects:** `docslit.json` is optional. A folder with a `docs/` directory of `.md` files works with `build`, `dev`, `validate`, `lint` and `mcp`, using an automatic sidebar and the folder name as the site name. A page title now falls back from frontmatter to the first `# ` heading to the file name, and the missing-title warning fires only when a page has no H1 either. See [Quickstart](../getting-started/quickstart#start-without-a-config-file) and [Frontmatter](../writing-content/frontmatter).
+</wc-update>
+
+<wc-update version="Unreleased" date="December 2026" type="added">
+**Changelog filters and RSS:** `wc-update` entries get automatic anchors, pages with two or more distinct tags get filter buttons, and with `url` set each page with entries gets a `<page>.rss.xml` feed. New `rss-title` and `rss-description` attributes set an entry's feed text. See [Update entries](../components/interactive-elements#update-entries).
+</wc-update>
+
+<wc-update version="Unreleased" date="December 2026" type="added">
+**MCP tools, prompts and resources:** `docslit mcp <url>` and the generated `mcp-server.js` add `get_code_examples`, `get_navigation` and the `answer_from_docs` and `implement_with_docs` prompts. `docslit mcp <url>` also exposes each page as a `docs://page/<slug>` resource. See [MCP server](../ai-and-agents/mcp-server#reader-mode).
+</wc-update>
+
+<wc-update version="Unreleased" date="December 2026" type="fixed">
+**Agent file fixes:** on sites with `basePath`, URLs in `llms.txt`, the `.md` agent note and `agent.json` now include the base path. `docslit mcp <url>` no longer lists the `llms.txt` Optional links as pages, and the site search index no longer contains the "For AI agents" note. The build writes `.nojekyll` so GitHub Pages serves `.well-known/`.
+</wc-update>
+
 ## 0.2.2
 
 <wc-update version="0.2.2" date="November 2026" type="changed">

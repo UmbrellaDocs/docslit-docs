@@ -80,6 +80,7 @@ See [Machine-readable CLI](machine-readable-cli) for real output and the full li
 <wc-tile icon="file" title="Agent setup" description="One command writes AGENTS.md, Claude skills, editor rules and MCP config." href="agent-setup"></wc-tile>
 <wc-tile icon="terminal" title="Machine-readable CLI" description="JSON output for components, schemas, validation, lint and page creation." href="machine-readable-cli"></wc-tile>
 <wc-tile icon="globe" title="How agents read your site" description="llms.txt, Markdown URLs, content negotiation and a hosted MCP endpoint." href="reading-agents"></wc-tile>
+<wc-tile icon="sparkles" title="Agent skills" description="Publish SKILL.md files that agents install with npx skills add." href="agent-skills"></wc-tile>
 </wc-tiles>
 
 | Situation | Use |
@@ -88,6 +89,7 @@ See [Machine-readable CLI](machine-readable-cli) for real output and the full li
 | Your agent reads instruction files (Claude Code, Cursor, Copilot, Windsurf, Codex, Gemini) | [`docslit agents init`](agent-setup) |
 | Your agent runs shell commands, or you want to script checks in CI | [Machine-readable CLI](machine-readable-cli) |
 | You want an agent to answer questions from published docs | [Reader mode](mcp-server#reader-mode) |
+| You want agents to install task instructions from your site | [Publish agent skills](agent-skills) |
 | You are moving docs over from Mintlify, Fern, GitBook or MkDocs | [Migrate with your AI agent](../migration/migrate-with-ai): `docslit import`, then the MCP tool `convert_mdx` |
 
 ## What a published site exposes
@@ -98,7 +100,11 @@ Every `docslit build` also produces files for reading agents:
 - a `.md` file next to every page
 - `.well-known/agent.json` listing those endpoints
 - `search-index.json` for search
+- `sitemap.md` and `changes.md`, your navigation and recent updates as Markdown
+- `skill.md` and `.well-known/agent-skills/`, which publish [agent skills](agent-skills)
 - `mcp-server.js`, a standalone MCP server over stdio
+
+The Markdown copies are served with `noindex`, point back to the HTML page as canonical, and can carry `title`, `url`, `updated` and `tokens` frontmatter. For a page that needs a different version for agents, add a [`.agent.md` rendition](../components/conditional-content#replace-a-whole-page-for-agents).
 
 Sites on [DocsLit Cloud](../deployment/docslit-cloud) also get a hosted MCP endpoint and `Accept: text/markdown` negotiation with no extra setup. [How agents read your site](reading-agents) covers each file.
 

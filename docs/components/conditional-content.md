@@ -42,6 +42,30 @@ Agent note: you are reading the Markdown rendering of the conditional content pa
 
 Agent Markdown is what `.md` URLs, `llms-full.txt`, `Accept: text/markdown` requests and the [MCP server](../ai-and-agents/mcp-server) return. See [Reading docs as an agent](../ai-and-agents/reading-agents).
 
+## Replace a whole page for agents
+
+To give agents a different page, not just a different block, add `docs/<id>.agent.md` next to `docs/<id>.md`. The `.agent.md` body replaces the page body in everything agents read: `dist/<id>.md`, `llms-full.txt`, and so the MCP servers and content negotiation. The web page and the site search index keep the normal page.
+
+```text
+docs/
+  api/
+    overview.md         # what readers see
+    overview.agent.md   # what agents read
+```
+
+Use `wc-if for="agents"` when a page is mostly the same for both audiences and you need a few extra lines. Use an `.agent.md` file when the page depends on layout, tabs or interactive components that mean little in plain Markdown, and a tighter rewrite serves agents better.
+
+An agent rendition follows these rules:
+
+- The body is used as written. Variables such as `{{VAR}}`, `wc-*` components and includes aren't processed.
+- Its own frontmatter is dropped. The page's frontmatter handling still applies, including `agents.markdownFrontmatter`.
+- A file over 1 MiB is ignored with a build warning.
+- It isn't a page. It never appears in an automatic sidebar, doesn't count as an orphan page and isn't linted.
+- For a locale, put it in `docs.<locale>/<id>.agent.md`. A page that falls back to the default language uses the default `docs/<id>.agent.md`.
+- In a versioned site, each version reads the file from its own branch. Changing only the `.agent.md` file rebuilds that page.
+
+`docslit validate` warns with `agent-rendition-orphaned` when an `.agent.md` file has no matching `<id>.md`.
+
 ## Other conditions
 
 You can combine conditions on one element. **All** of them must hold.

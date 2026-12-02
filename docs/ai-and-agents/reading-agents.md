@@ -16,14 +16,17 @@ Agents do better with clean Markdown than with scraped HTML. Every `docslit buil
 | `llms.txt` | Index of every page: title, description and Markdown URL, grouped by sidebar group. Follows the [llmstxt.org](https://llmstxt.org) format |
 | `llms-full.txt` | The full text of every page in one file, with a `# Source:` marker before each page |
 | `{slug}.md` | The Markdown source of each page, with includes and compile-time variables expanded |
+| `sitemap.md` | Your navigation as Markdown: groups and pages as links to the `.md` files |
+| `changes.md` | Every indexable page with its last-modified date, newest first. Needs `url` |
+| `skill.md` and `.well-known/agent-skills/` | A generated skill about your site, plus any skills you publish. See [Publish agent skills](agent-skills) |
 | `search-index.json` | The index that powers site search, also used by agents |
 | `.well-known/agent.json` | Discovery file that lists all of the above |
 | `mcp-server.js` | A standalone MCP server over stdio. See [MCP server](mcp-server#the-generated-mcp-serverjs) |
-| `robots.txt` | Allows common search and AI crawlers and points at the sitemap |
+| `robots.txt` | Allows common search and AI crawlers and points at the sitemap. Needs `url` |
 
 For a site with `versions`, each version has its own `llms.txt`, `llms-full.txt`, `search-index.json` and Markdown files in a folder named after the version. The root `llms.txt` becomes a version index.
 
-Every page also carries a short agent directive, in the HTML and in the `.md` file. It points to `llms.txt` and to the page's own Markdown URL, following the [Agent-Friendly Documentation Spec](https://agentdocsspec.com/spec/).
+Every page also carries a short agent directive, in the HTML and in the `.md` file. It points to `llms.txt` and to the page's own Markdown URL, following the [Agent-Friendly Documentation Spec](https://agentdocsspec.com/spec/). The `<head>` of every static page has a `<link rel="alternate" type="text/markdown">` that points at the page's `.md` file, so an agent that has the HTML can find the Markdown.
 
 ### llms.txt
 
@@ -73,6 +76,44 @@ Write a good `description` in each page's frontmatter. It becomes the line after
 
 The file lists every page. This example is shortened to one. Set `url` in `docslit.json` so these links are absolute.
 
+### sitemap.md and changes.md
+
+`sitemap.md` lists your navigation: a `##` heading per tab (when you use tabs), a heading per group, nested groups as nested bullets, and each page as a `- [Title](page.md)` link. Hidden and excluded pages are left out, as in `llms.txt`. Each version gets its own copy next to its `llms.txt`.
+
+`changes.md` lists every indexable page with the date it last changed, taken from git history, newest first:
+
+```markdown
+- 2026-12-01 [Quickstart](getting-started/quickstart.md)
+```
+
+The build writes `changes.md` only when `url` is set and the sitemap isn't disabled. On a versioned site it covers the default version only.
+
+### Optional section in llms.txt
+
+`llms.txt` ends with an `## Optional` section. It links to the site map, to recent changes (when `changes.md` exists), to `llms-full.txt`, and to `skill.md` when skills output is on. Agents with a small context budget can skip it.
+
+## Markdown frontmatter
+
+A page's `.md` copy keeps the page's own frontmatter and adds the "For AI agents" note. Set `agents.markdownFrontmatter` to add facts an agent would otherwise have to derive:
+
+```json filename="docslit.json"
+{
+  "agents": {
+    "markdownFrontmatter": true
+  }
+}
+```
+
+| Key | Value |
+|---|---|
+| `title` | The authored title, or the title DocsLit derives from the first heading |
+| `description` | The page description, when it has one |
+| `url` | The absolute canonical URL. Only when `url` is set |
+| `updated` | The last change as `YYYY-MM-DD`, from git history with the file modification time as fallback. Left out for older versions built from other branches |
+| `tokens` | A rough size estimate: the character count divided by 4 |
+
+Your authored `title` and `description` win. The generated `url`, `updated` and `tokens` replace authored keys with the same names. The option is off by default, and the output doesn't change until you turn it on.
+
 ## Content negotiation
 
 An agent can request any page URL with `Accept: text/markdown` and receive Markdown instead of HTML:
@@ -80,6 +121,8 @@ An agent can request any page URL with `Accept: text/markdown` and receive Markd
 ```bash
 curl -H "Accept: text/markdown" https://docs.example.com/getting-started/quickstart
 ```
+
+The negotiated response carries `X-Robots-Tag: noindex` and a `Link` header with `rel="canonical"` that points at the HTML page, so search engines index the page and not the Markdown copy.
 
 A request gets Markdown when its `Accept` header ranks `text/markdown` at least as high as `text/html`, counting quality values. `text/markdown, text/html;q=0.9` gets Markdown, and browsers keep getting HTML.
 
@@ -108,6 +151,27 @@ GitHub Pages and plain object storage cannot negotiate content. Agents can still
 </wc-tab>
 </wc-tabs>
 
+## HTTP headers and discovery
+
+The build writes header rules to `_headers` (Netlify and Cloudflare Pages) and to `vercel.json` (Vercel). They apply only on hosts that read those files. GitHub Pages ignores them. The `vercel.json` that `docslit deploy --vercel` writes carries only the `.md` rules, the content type and `noindex`, not the `Link` or `Content-Signal` headers.
+
+- `.md` files are served as `text/markdown; charset=utf-8` with `X-Robots-Tag: noindex`, which keeps the Markdown copies out of search results.
+- Every path gets a `Link` header that points at `llms.txt` with `rel="describedby llms-txt"`. When skills output is on, the same header also points at `/.well-known/agent-skills/index.json` with `rel="agent-skills"`. Both URLs include `basePath` when you set one.
+- When you set `agents.contentSignals`, every path also gets a `Content-Signal` header.
+
+## agent.json keys
+
+The `docs` object in `.well-known/agent.json` can include these keys:
+
+| Key | Present when |
+|---|---|
+| `sitemap_md` | The build wrote `sitemap.md` |
+| `changes_md` | The build wrote `changes.md` |
+| `skills_index` | Skills output is on |
+| `skill_md` | Skills output is on |
+
+On a site with `basePath`, the URLs in `llms.txt`, in the `.md` agent note and in `agent.json` include the base path.
+
 ## Agent-only and human-only content
 
 Agents read the generated Markdown, so you can tune it separately from the page. Wrap content in `wc-if` with `for="agents"` and it appears only in the `.md` files, `llms-full.txt` and everything built from them, such as MCP results. Content with `for="humans"` appears only on the web page. The condition is evaluated at build time, so nothing is hidden with CSS.
@@ -121,6 +185,8 @@ The API base URL is `https://api.example.com/v2`. Send the key in the `Authoriza
 ```
 
 See [Conditional content](../components/conditional-content) for the other conditions.
+
+To replace a whole page for agents, add a `docs/<id>.agent.md` file next to the page. See [Agent renditions](../components/conditional-content#replace-a-whole-page-for-agents).
 
 ## DocsLit Cloud
 
@@ -143,5 +209,6 @@ Here the hosted `get_page` takes a `page` argument, which accepts an id, a path 
 ## What to do next
 
 - Check your site with [afdocs](https://github.com/agent-ecosystem/afdocs): `npx afdocs check https://docs.example.com`
+- Publish task instructions for agents with [agent skills](agent-skills)
 - Give your own agent read access with [reader mode](mcp-server#reader-mode)
 - Improve what agents see with the [lint](../cli-reference/lint) rules for descriptions and headings

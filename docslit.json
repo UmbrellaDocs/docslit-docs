@@ -26,7 +26,8 @@
         "ai-and-agents/mcp-server",
         "ai-and-agents/agent-setup",
         "ai-and-agents/machine-readable-cli",
-        "ai-and-agents/reading-agents"
+        "ai-and-agents/reading-agents",
+        "ai-and-agents/agent-skills"
       ]
     },
     {

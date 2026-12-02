@@ -33,7 +33,7 @@ Every key below is in the frontmatter JSON Schema, which `docslit validate` uses
 
 <wc-fields header="Content keys">
 <wc-field name="title" type="string" required>
-The page title. Displayed in the browser tab and used by the heading, search indexing, `llms.txt` and the sidebar. Every page should have a title.
+The page title. Displayed in the browser tab and used by the heading, search indexing, `llms.txt` and the sidebar. If you omit it, DocsLit uses the text of the first `# ` heading (outside code blocks, with inline Markdown removed), and then the file name. The derived title isn't added to the page's `.md` copy.
 </wc-field>
 <wc-field name="description" type="string">
 A short summary of the page. Used for SEO meta tags, search, `llms.txt` and the Open Graph description. Aim for 30 to 200 characters.

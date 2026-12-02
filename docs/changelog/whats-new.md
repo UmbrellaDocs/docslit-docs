@@ -68,6 +68,22 @@ All notable changes to DocsLit, organized by release.
 **Home page at docs/index.md:** a page named `index` now becomes the site's home page. Before, the build replaced its `index.html` with a redirect to `/index`, which looped.
 </wc-update>
 
+<wc-update version="Unreleased" date="December 2026" type="added">
+**llms.txt for large sites:** `agents.llms.fullMaxChars` caps `llms-full.txt` at a page boundary and the build warns when it truncates. `agents.llms.indexMaxChars` splits a large `llms.txt` into `llms/<section>.txt` sub-indexes, and tabs get their own `<tab-id>/llms.txt`. `docslit mcp <url>` follows the sub-indexes. See [How agents read your site](../ai-and-agents/reading-agents#limits-for-large-sites).
+</wc-update>
+
+<wc-update version="Unreleased" date="December 2026" type="added">
+**WebMCP tools (experimental):** set `agents.webmcp` to `true` and pages register `search_docs`, `get_current_page`, `read_page`, `get_site_overview` and `open_page` with the browser's WebMCP API. It works in Chrome and Edge behind a flag or origin trial. See [WebMCP tools](../ai-and-agents/reading-agents#webmcp-tools).
+</wc-update>
+
+<wc-update version="Unreleased" date="December 2026" type="added">
+**Open in Claude Code and Codex, one-click MCP install:** the `contextual` menu accepts `claude-code`, `codex`, `cursor-mcp` and `vscode-mcp`, and `wc-prompt` `actions` accepts `claude-code` and `codex`. The default menu is unchanged. See [Contextual menu](../customization/contextual-menu).
+</wc-update>
+
+<wc-update version="Unreleased" date="December 2026" type="fixed">
+**MCP install links with basePath:** the MCP install links and the copied command now include `basePath`.
+</wc-update>
+
 ## 0.2.2
 
 <wc-update version="0.2.2" date="November 2026" type="changed">

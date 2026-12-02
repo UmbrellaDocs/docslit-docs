@@ -14,7 +14,9 @@ Agents do better with clean Markdown than with scraped HTML. Every `docslit buil
 | File | Purpose |
 |---|---|
 | `llms.txt` | Index of every page: title, description and Markdown URL, grouped by sidebar group. Follows the [llmstxt.org](https://llmstxt.org) format |
-| `llms-full.txt` | The full text of every page in one file, with a `# Source:` marker before each page |
+| `llms-full.txt` | The full text of every page in one file, with a `# Source:` marker before each page. Stops at a size limit on very large sites |
+| `llms/<section>.txt` | Sub-indexes for one section each. Written only when `llms.txt` would be too large |
+| `<tab-id>/llms.txt` | An index for one tab. Written only on sites with tabs |
 | `{slug}.md` | The Markdown source of each page, with includes and compile-time variables expanded |
 | `sitemap.md` | Your navigation as Markdown: groups and pages as links to the `.md` files |
 | `changes.md` | Every indexable page with its last-modified date, newest first. Needs `url` |
@@ -88,9 +90,55 @@ The file lists every page. This example is shortened to one. Set `url` in `docsl
 
 The build writes `changes.md` only when `url` is set and the sitemap isn't disabled. On a versioned site it covers the default version only.
 
+### Limits for large sites
+
+Two settings under `agents.llms` keep the files at a size agents can load:
+
+```json filename="docslit.json"
+{
+  "agents": {
+    "llms": {
+      "fullMaxChars": 4000000,
+      "indexMaxChars": 100000
+    }
+  }
+}
+```
+
+- `fullMaxChars` (default `4000000`) caps `llms-full.txt`. The file stops at a page boundary and ends with `<!-- llms-full.txt truncated: size limit reached. Read individual pages through their .md URLs listed in llms.txt. -->`. The build prints a warning with the number of pages it included. If the first page alone is over the limit, it is still included. Set `0` for no limit.
+- `indexMaxChars` (default `100000`) caps `llms.txt`. When the index would be larger, the root `llms.txt` keeps its header and lists the sub-indexes under `## Sections`, one line per section, such as `- [Guides](https://docs.example.com/llms/guides.txt): 42 pages`. It still ends with `## Optional`. Each section's pages go in `llms/<section-slug>.txt`. A section that is still too large is split into `llms/<slug>-1.txt`, `llms/<slug>-2.txt` and so on. A section is a sidebar group, or a tab plus a group. Set `0` to never split.
+
+On a site with tabs, each tab also gets its own `<tab-id>/llms.txt` that covers only that tab, split the same way. The root `llms.txt` lists these in `## Optional` as "`<tab label>` index".
+
+[Reader mode](mcp-server#reader-mode) of `docslit mcp` follows the sub-indexes, so its page list stays complete.
+
 ### Optional section in llms.txt
 
 `llms.txt` ends with an `## Optional` section. It links to the site map, to recent changes (when `changes.md` exists), to `llms-full.txt`, and to `skill.md` when skills output is on. Agents with a small context budget can skip it.
+
+## WebMCP tools
+
+WebMCP is an experimental browser API (`document.modelContext`) that lets a page offer tools to an AI agent built into the browser. Set `agents.webmcp` to `true` and every static page registers tools that read your docs:
+
+```json filename="docslit.json"
+{
+  "agents": {
+    "webmcp": true
+  }
+}
+```
+
+It works in Chrome and Edge behind a flag or origin trial. In other browsers, and in offline builds, it does nothing. The tools use the version and language the reader is viewing.
+
+| Tool | Arguments | Description |
+|---|---|---|
+| `search_docs` | `query`, `limit` (1 to 20, default 8) | Matching pages and sections with title, heading, URL, Markdown URL and a snippet |
+| `get_current_page` | none | The open page's id, title, URL, Markdown URL and an outline of its h2 and h3 headings |
+| `read_page` | `slug` | The page's Markdown, capped at 200,000 characters |
+| `get_site_overview` | none | The site's `llms.txt` |
+| `open_page` | `slug` | Navigates to a page |
+
+The read tools are marked read-only. `open_page` is the only tool that changes what the reader sees. For agents outside the browser, use the [MCP server](mcp-server).
 
 ## Markdown frontmatter
 

@@ -212,7 +212,7 @@ Text shown in the card, with inline Markdown. When set, the body is not shown, b
 An [icon](icons) before the title. Defaults to a sparkle.
 </wc-field>
 <wc-field name="actions" type="string">
-Open-in buttons. A comma-separated list of `cursor`, `claude` and `chatgpt`, or a JSON array that can also hold custom objects with `label`, `url` and `icon`. A `{prompt}` placeholder in `url` is replaced by the URL-encoded prompt. The **Copy** button is always there.
+Open-in buttons. A comma-separated list of `cursor`, `claude`, `chatgpt`, `claude-code` and `codex`, or a JSON array that can also hold custom objects with `label`, `url` and `icon`. A `{prompt}` placeholder in `url` is replaced by the URL-encoded prompt. The **Copy** button is always there.
 </wc-field>
 <wc-field name="single-line" type="boolean">
 Truncate the preview to one line.

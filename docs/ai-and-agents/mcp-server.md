@@ -270,6 +270,8 @@ Reader mode exposes six read-only tools:
 
 Reader mode also offers two prompts, `answer_from_docs` (argument `question`) and `implement_with_docs` (argument `task`), and exposes each page of the default version as a resource at `docs://page/<slug>`.
 
+Reader mode follows the sub-indexes that [large sites](reading-agents#limits-for-large-sites) split `llms.txt` into, so the page list stays complete. The in-browser counterpart is [WebMCP](reading-agents#webmcp-tools), which gives an agent built into the browser similar search and read tools on the page itself.
+
 For versioned sites the `version` argument defaults to `default_version` from `.well-known/agent.json`.
 
 The reader only fetches paths under the URL you give it. It refuses absolute URLs, `..` segments and redirects to another host, caps responses at 8 MB, and caches results for 60 seconds.

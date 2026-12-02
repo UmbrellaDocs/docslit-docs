@@ -13,53 +13,67 @@ Most documentation tools are built on React. That means your docs site ships a J
 
 ## The numbers
 
+These figures come from DocsLit 0.2.3 and from building this site, which has 66 pages.
+
 <wc-tiles>
-<wc-tile icon-name="package" title="16 KB total" description="Lit runtime + all 54 components, gzipped. No React, no router, no hydration layer."></wc-tile>
-<wc-tile icon-name="zap" title="0 s build" description="No webpack, no Vite, no bundler. Plain HTML served from the edge."></wc-tile>
-<wc-tile icon-name="blocks" title="54 components" description="Callouts, tabs, code blocks, API explorer, file trees, and more — all built in."></wc-tile>
-<wc-tile icon="right-left" title="One-command migration" description="Move from Mintlify, Fern, GitBook or MkDocs with one command and a report of what needs a human."></wc-tile>
+<wc-tile icon-name="package" title="57 KB per page" description="JavaScript a typical page loads, gzipped: Lit, the DocsLit core, the site shell and the components on the page."></wc-tile>
+<wc-tile icon-name="zap" title="1.5 s build" description="A full build of this 66-page site on a laptop. No webpack, no Vite, no framework compiler."></wc-tile>
+<wc-tile icon-name="blocks" title="67 components" description="Callouts, tabs, code blocks, an API playground, file trees and more, built in."></wc-tile>
+<wc-tile icon="right-left" title="7 importers" description="Move from Mintlify, Fern, GitBook, MkDocs, Docusaurus, VitePress or Starlight with one command."></wc-tile>
 </wc-tiles>
 
 ## Client-side JavaScript
 
-This is the JavaScript your readers download on every page load. Less JS means faster Time to Interactive, better Lighthouse scores, and lower mobile data costs.
+This is the JavaScript your readers download. Less JavaScript means a faster Time to Interactive, better Lighthouse scores and lower mobile data costs.
 
 | Framework | Client JS (gzipped) | React required | Hydration |
 |---|---|---|---|
-| DocsLit | 16 KB | No | None |
+| DocsLit | 57 KB typical, 80 KB with every component | No | None |
 | Nextra 4 | 106 KB | Yes (React 19) | Full page |
 | Fumadocs | 161 KB | Yes (React 19) | Partial (RSC) |
-| Docusaurus 3 | 250–400 KB | Yes (React 18) | Full page |
-| Mintlify | ~100+ KB | Yes (Next.js) | Full page |
+| Docusaurus 3 | 250 to 400 KB | Yes (React 18) | Full page |
+| Mintlify | More than 100 KB | Yes (Next.js) | Full page |
 
-<wc-callout type="info" title="Where does 16 KB come from?">
-DocsLit ships Lit (the web component library) plus all 54 built-in components as a single ES module. There is no virtual DOM, no router library, no framework runtime. The browser loads 16,036 bytes gzipped from your own site, with no CDN request, and every component works immediately.
-</wc-callout>
+Figures for other tools are approximate and change with the version and the site.
+
+### What a DocsLit page loads
+
+A page loads only the component families it uses. The build adds a `modulepreload` link for each one, so the browser fetches them in parallel.
+
+| File | What it does | Gzipped |
+|---|---|---|
+| `docslit-vendor/lit.js` | The Lit runtime, plus a 0.5 KB directive | 6.5 KB |
+| `docslit-core.js` | Shared code for every component | 5.3 KB |
+| `docslit-app.js` | The site shell: navigation, table of contents, theme and the search dialog | 19.3 KB |
+| `docslit-c-<family>.js` | One file per component family, only when the page uses it | 1.7 to 10.5 KB each, 48.9 KB for all nine |
+| `flexsearch.js` | The search engine, loaded the first time a reader searches | 17.4 KB |
+
+The [Introduction](introduction) page uses five families and loads 57 KB. A page that used every family would load 80 KB. Every file is served from your own site. The one exception is Mermaid, which `wc-mermaid` loads from a CDN only on pages that have a diagram.
 
 ## Why the gap is so large
 
-React-based documentation tools pay three taxes that DocsLit avoids entirely:
+React-based documentation tools pay three costs that DocsLit avoids:
 
 <wc-steps>
 <wc-step title="Framework runtime">
 
-React + ReactDOM is ~28 KB gzipped before your docs site adds a single word. Then add a client-side router, state management, and the framework's own bootstrapping code. Docusaurus bundles webpack runtime, route manifests, and the entire SPA shell — on a 4,000-page site, `main.js` alone reached 10 MB uncompressed.
+React and ReactDOM add about 45 KB gzipped before your site adds a single word. A client-side router, state management and the framework's bootstrapping code come on top of that.
 
-DocsLit ships Lit with your site in `docslit-vendor/` and loads it through an import map. Lit is 5 KB gzipped. There is no router library, no state management layer, and no bootstrapping overhead.
+DocsLit ships Lit with your site in `docslit-vendor/` and loads it through an import map. Lit is 6 KB gzipped. There is no router library, no state management layer and no bootstrapping code.
 
 </wc-step>
 <wc-step title="Hydration cost">
 
-React SSR renders your page to HTML on the server, then the browser downloads JavaScript to "hydrate" that HTML — recreating the virtual DOM, attaching event listeners, and diffing against what's already on screen. For a documentation page, 75% or more of this work is wasted: static headings, paragraphs, and lists gain nothing from hydration.
+With React server rendering, the server renders the page to HTML, then the browser downloads JavaScript to hydrate it: it rebuilds the virtual DOM, attaches event listeners and compares the result with what's already on screen. Headings, paragraphs and lists gain nothing from that work.
 
-DocsLit produces plain HTML at build time. Web components upgrade themselves in place — no virtual DOM, no diffing, no wasted work. Only interactive elements (tabs, accordions, code blocks) run JavaScript.
+DocsLit produces plain HTML at build time. Web components upgrade themselves in place, with no virtual DOM and no diffing. Block components render only when they come near the viewport, so a long page doesn't pay for content the reader hasn't reached.
 
 </wc-step>
 <wc-step title="Build toolchain">
 
-MDX compilation requires a dedicated pipeline: `@mdx-js/mdx` (25 dependencies), a bundler integration (webpack or Vite), and a JSX runtime. Docusaurus pulls 1,000+ npm packages into `node_modules` (300–500 MB on disk).
+MDX compilation needs a dedicated pipeline: the MDX compiler, a bundler integration such as webpack or Vite, and a JSX runtime. A new Docusaurus project installs more than 1,000 npm packages.
 
-DocsLit uses `unified` + `remark` + `rehype` — the same Markdown pipeline — but outputs plain HTML instead of JSX. Components are concatenated strings, minified with a single `esbuild` call. Total production dependencies: 20 packages.
+DocsLit uses `unified`, `remark` and `rehype`, the same Markdown pipeline, but outputs plain HTML instead of JSX. The components ship prebuilt, and the build minifies them with `esbuild` when it's installed. DocsLit has 26 direct production dependencies and installs about 300 packages in total.
 
 </wc-step>
 </wc-steps>
@@ -71,18 +85,16 @@ DocsLit uses `unified` + `remark` + `rehype` — the same Markdown pipeline — 
 
 ### React-based tools
 
-Docusaurus builds a 50-page site in **30 seconds to 2 minutes**. A 1,500-page site takes 5 minutes cold. A 2,000-page site can take 20 minutes.
-
-Each build runs webpack (or Rspack), Babel (or SWC), the MDX compiler, and React's server-side renderer. The output is a full SPA with code-split route bundles.
+Each build runs a bundler (webpack, Rspack or Vite), a JavaScript compiler (Babel or SWC), the MDX compiler and React's server-side renderer. The output is a single-page app with code-split route bundles. Build time grows with the number of pages and the size of the bundle graph.
 
 </div>
 <div>
 
 ### DocsLit
 
-DocsLit renders Markdown to HTML with `unified`, writes files to disk, and is done. No bundler runs. No framework compiles.
+DocsLit renders Markdown to HTML with `unified`, writes the files and is done. No bundler runs and no framework compiles. A full build of this site, 66 pages, takes about 1.5 seconds on a laptop.
 
-The build produces individual `.html` files, one CSS file, one JS file, and a search index. Static hosting serves these directly — no Node.js server required.
+`docslit build --incremental` reuses unchanged pages and assets. The output is one HTML file per page, a stylesheet, the component modules and a search index, so any static host can serve it without a Node.js server.
 
 </div>
 </wc-columns>
@@ -97,7 +109,7 @@ Docs are now written and read by AI tools as often as by people. Many docs frame
 | Write pages | `docslit new --json`, or the `create_page` tool in the MCP server |
 | Check the result | `docslit validate --format json` and `docslit lint --format json` return stable issue codes with a line number and a suggested fix |
 | Check markup before writing | The `check_markup` MCP tool flags unknown tags, bad attribute values and wrong nesting |
-| Set up any AI tool | `docslit agents init` writes `AGENTS.md`, Claude Code skills, Cursor, Copilot, Windsurf and Gemini files, and MCP config |
+| Set up any AI tool | `docslit agents init` writes `AGENTS.md`, Claude Code skills, Cursor, Copilot, Windsurf, Codex and Gemini files, and MCP config |
 | Read published docs | `llms.txt`, `.md` URLs, `Accept: text/markdown`, `agent.json` and an MCP server, hosted for you on DocsLit Cloud |
 
 The whole toolchain is open source. DocsLit does not call a language model and does not send your content anywhere. Start with [Built for AI agents](../ai-and-agents/overview).
@@ -107,9 +119,9 @@ The whole toolchain is open source. DocsLit does not call a language model and d
 | Concept | React tools | DocsLit |
 |---|---|---|
 | JSX / MDX | Required for any component | Standard Markdown + HTML tags |
-| Import statements | Every page needs component imports | None — components are globally available |
+| Import statements | Every page needs component imports | None. Components are available on every page |
 | Webpack / Vite config | Often customized for plugins | No bundler at all |
-| node_modules (300–500 MB) | React, webpack, Babel, MDX, etc. | 20 production dependencies |
+| A large node_modules folder | React, webpack, Babel, MDX and their dependencies | 26 direct dependencies, about 300 packages in total |
 | React knowledge | Needed for custom components | Standard web components (Lit or vanilla) |
 | Hydration debugging | Common source of SSR/client mismatches | No hydration to debug |
 
@@ -120,7 +132,7 @@ Features that require plugins, configuration, or paid tiers on other platforms a
 <wc-accordion-group>
 <wc-accordion title="AI agent discovery">
 
-Every static build generates `llms.txt`, `llms-full.txt`, a `.md` file for every page, `.well-known/agent.json` and a standalone MCP server (`mcp-server.js`). No plugin, no configuration, no third-party service. See [How agents read your site](../ai-and-agents/reading-agents).
+Every static build generates `llms.txt`, `llms-full.txt`, `sitemap.md`, a `.md` file for every page, `.well-known/agent.json` and a standalone MCP server (`mcp-server.js`). No plugin, no configuration, no third-party service. See [How agents read your site](../ai-and-agents/reading-agents).
 
 </wc-accordion>
 <wc-accordion title="Full-text search">
@@ -135,12 +147,12 @@ Request any page with `Accept: text/markdown` and get raw Markdown back. APIs an
 </wc-accordion>
 <wc-accordion title="Offline builds">
 
-Run `docslit build --offline` to produce a self-contained site with lazy-loaded pages. Works without a server, from a `file://` URL, or on an air-gapped network. No external requests, no inline event handlers — hardened for secure environments.
+Run `docslit build --offline` to produce a self-contained site with lazy-loaded pages. Works without a server, from a `file://` URL, or on an air-gapped network. No external requests and no inline event handlers, so it suits locked-down environments.
 
 </wc-accordion>
 <wc-accordion title="One-command migration">
 
-`docslit import` auto-detects and converts Mintlify, Fern, GitBook and MkDocs projects: pages, components, code blocks, navigation, branding and redirects, with a `MIGRATION.md` report for everything that needs a human. Other Markdown or MDX folders import with an automatic sidebar. See [Migrate from Mintlify](../migration/from-mintlify).
+`docslit import` auto-detects and converts Mintlify, Fern, GitBook, MkDocs, Docusaurus, VitePress and Starlight projects: pages, components, code blocks, navigation, branding and redirects, with a `MIGRATION.md` report for everything that needs a human. Other Markdown or MDX folders import with an automatic sidebar. See [Migrate from Mintlify](../migration/from-mintlify).
 
 </wc-accordion>
 </wc-accordion-group>
@@ -171,8 +183,8 @@ No import. No JSX. No file-level configuration. The component is available every
 
 DocsLit is not the right choice for every project:
 
-- **You need deeply custom interactive pages** — if your docs include full React applications (embedded playgrounds, drag-and-drop editors), a React-based tool gives you direct access to the React ecosystem.
-- **Your team already maintains a React design system** — if you want to reuse existing React components without porting them to web components, staying in React avoids duplication.
-- **You need ISR or server-side logic per request** — tools like Mintlify and Nextra can run server-side code on each page load. DocsLit produces static files.
+- **You need deeply custom interactive pages.** If your docs include full React applications (embedded playgrounds, drag-and-drop editors), a React-based tool gives you direct access to the React ecosystem.
+- **Your team already maintains a React design system.** If you want to reuse existing React components without porting them to web components, staying in React avoids duplication.
+- **You need ISR or server-side logic per request.** Tools like Mintlify and Nextra can run server-side code on each page load. DocsLit produces static files.
 
 For documentation sites that prioritize speed, simplicity, and portability, DocsLit delivers a faster site with less complexity.

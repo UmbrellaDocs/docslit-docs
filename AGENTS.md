@@ -28,5 +28,5 @@ This project is a DocsLit site: Markdown pages in `docs/` with embeddable `<wc-*
 - Keep pages under about 2500 words and link to related pages with relative slugs (`[Setup](setup)`).
 - No TODO/TBD text in prose.
 
-Full reference: `npx docslit agents print author` (prints the complete component reference, generated from the CLI version you are running).
+Full reference: `npx docslit agents print author`, or read `.claude/skills/docslit-author/SKILL.md`.
 <!-- docslit:end -->

@@ -15,7 +15,7 @@ DocsLit is built for both. Pages are plain HTML that loads fast on any device, a
 
 ## The numbers
 
-These figures come from DocsLit 0.2.3 and from building this site, which has 66 pages.
+These figures come from DocsLit 0.3.0 and from building this site, which has 66 pages.
 
 <wc-tiles>
 <wc-tile icon-name="package" title="57 KB per page" description="JavaScript a typical page loads, gzipped: Lit, the DocsLit core, the site shell and the components on the page."></wc-tile>

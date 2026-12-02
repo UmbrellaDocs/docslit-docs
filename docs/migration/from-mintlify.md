@@ -18,7 +18,7 @@ npx docslit dev
 npx docslit build
 ```
 
-DocsLit converts the project in the background into `node_modules/.cache/docslit/mintlify/` with the same converter as `docslit import`, then serves or builds from there. Build output goes to the `dist/` folder of your repo.
+DocsLit converts the project in the background into `node_modules/.cache/docslit/mintlify/` with the same converter as `docslit import`, then serves or builds from there. The cache stays inside your project and refuses paths that traverse symlinks. Build output goes to the `dist/` folder of your repo.
 
 `dev` converts again when you edit `.mdx` or `.md` files, `docs.json`, snippets or images. If a conversion fails, it keeps serving the last good version. Pass `--no-compat` to turn this off.
 

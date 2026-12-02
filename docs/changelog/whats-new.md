@@ -2,125 +2,129 @@
 title: What's new
 description: Latest features, improvements, and fixes in DocsLit releases.
 tag: Changelog
-date: 2026-11-24
-readtime: 3 min read
+date: 2026-12-02
+readtime: 5 min read
 ---
 
 # What's new
 
 All notable changes to DocsLit, organized by release.
 
-## Unreleased
+## 0.3.0 (2026-12-02)
 
-<wc-update version="Unreleased" date="December 2026" type="added" tags="Added, Agents">
-**Agent discovery:** every static page links to its Markdown copy with `<link rel="alternate" type="text/markdown">`. Static hosts send `noindex` on `.md` files, a `Link` header that points at `llms.txt` and the skills index, and a `Content-Signal` header when you set `agents.contentSignals`. Negotiated Markdown carries `noindex` and a canonical `Link`. `agents.markdownFrontmatter` adds `title`, `description`, `url`, `updated` and `tokens` to the `.md` copies. The build writes `sitemap.md` and `changes.md`, and `llms.txt` ends with an `## Optional` section. `robots.txt` now has groups for `GPTBot`, `ChatGPT-User`, `OAI-SearchBot`, `ClaudeBot`, `Claude-User`, `Claude-SearchBot`, `PerplexityBot`, `Google-Extended`, `Applebot-Extended` and `CCBot`, and drops the retired `Claude-Web`. See [How agents read your site](../ai-and-agents/reading-agents) and [Search and SEO](../writing-content/search-and-seo#content-signals).
+<wc-update version="0.3.0" date="December 2026" type="added" tags="Added, Agents">
+**Agent discovery:** HTML pages link to their Markdown copies. Static hosts mark `.md` files `noindex`, advertise `llms.txt` and skills with `Link`, and send `Content-Signal` when configured; negotiated Markdown gets `noindex` and a canonical link. `agents.markdownFrontmatter` adds title, description, URL, update date and token count. Builds also write `sitemap.md`, `changes.md` and crawler-specific `robots.txt` groups. See [How agents read your site](../ai-and-agents/reading-agents) and [Search and SEO](../writing-content/search-and-seo#content-signals).
 </wc-update>
 
-<wc-update version="Unreleased" date="December 2026" type="added" tags="Added, Agents">
-**Agent renditions:** add `docs/<id>.agent.md` next to a page to replace what agents read, in `.md` copies, `llms-full.txt`, MCP results and content negotiation, while the web page and site search keep the normal page. It works per locale and per version, and `docslit validate` warns with `agent-rendition-orphaned` when no page matches. See [Conditional content](../components/conditional-content#replace-a-whole-page-for-agents).
+<wc-update version="0.3.0" date="December 2026" type="added" tags="Added, Agents">
+**Agent renditions:** add `docs/<id>.agent.md` to replace the content agents read in Markdown copies, `llms-full.txt`, MCP results and negotiated responses; HTML and search stay unchanged. Renditions work per locale and version, and validation warns about orphaned files. See [Conditional content](../components/conditional-content#replace-a-whole-page-for-agents).
 </wc-update>
 
-<wc-update version="Unreleased" date="December 2026" type="added" tags="Added, Agents">
-**Agent skills:** put skills in `skills/<name>/SKILL.md` and the build publishes them under `.well-known/agent-skills/` and the legacy `.well-known/skills/`, with a generated `skill.md` for your site. Readers install them with `npx skills add <url>`. Set `agents.skills` to `false` to turn it off, and `docslit validate` reports invalid skills as `skill-invalid`. See [Publish agent skills](../ai-and-agents/agent-skills).
+<wc-update version="0.3.0" date="December 2026" type="added" tags="Added, Agents">
+**Agent skills:** add `skills/<name>/SKILL.md` and builds publish it under `.well-known/agent-skills/` and the legacy `.well-known/skills/`, plus a generated `skill.md`. Readers install them with `npx skills add <url>`; `agents.skills: false` disables output. Validation reports invalid skills. See [Publish agent skills](../ai-and-agents/agent-skills).
 </wc-update>
 
-<wc-update version="Unreleased" date="December 2026" type="added" tags="Added, Deployment">
-**Pattern redirects:** `redirects` accepts an array of `{ source, destination, permanent }` rules with `:name`, `:name*` and `*` patterns, and a 302 when `permanent` is `false`. The build writes them to `_redirects` and `vercel.json`, and `docslit validate` reports `redirect-invalid` and `redirect-target-missing`. `docslit import` from Mintlify and Fern now carries pattern redirects over instead of skipping them. See [Redirects](../customization/site-chrome#redirects) and [Static hosting](../deployment/static-hosting#redirects-and-headers-by-host).
+<wc-update version="0.3.0" date="December 2026" type="added" tags="Added, Deployment">
+**Pattern redirects:** `redirects` accepts `{ source, destination, permanent }` rules with named parameters and wildcards. `permanent: false` creates a 302; builds write rules to `_redirects` and `vercel.json`, and validation checks rules and targets. Mintlify and Fern imports retain patterns. See [Redirects](../customization/site-chrome#redirects) and [Static hosting](../deployment/static-hosting#redirects-and-headers-by-host).
 </wc-update>
 
-<wc-update version="Unreleased" date="December 2026" type="added" tags="Added, CLI">
-**Zero-config projects:** `docslit.json` is optional. A folder with a `docs/` directory of `.md` files works with `build`, `dev`, `validate`, `lint` and `mcp`, using an automatic sidebar and the folder name as the site name. A page title now falls back from frontmatter to the first `# ` heading to the file name, and the missing-title warning fires only when a page has no H1 either. See [Quickstart](../getting-started/quickstart#start-without-a-config-file) and [Frontmatter](../writing-content/frontmatter).
+<wc-update version="0.3.0" date="December 2026" type="added" tags="Added, CLI">
+**Zero-config projects:** `docslit.json` is optional. A `docs/` folder works with `build`, `dev`, `validate`, `lint` and `mcp`; DocsLit generates the sidebar, uses the folder name as the site name, and derives missing titles from the first H1 or filename. See [Quickstart](../getting-started/quickstart#start-without-a-config-file) and [Frontmatter](../writing-content/frontmatter).
 </wc-update>
 
-<wc-update version="Unreleased" date="December 2026" type="added" tags="Added, Components">
-**Changelog filters and RSS:** `wc-update` entries get automatic anchors, pages with two or more distinct tags get filter buttons, and with `url` set each page with entries gets a `<page>.rss.xml` feed. New `rss-title` and `rss-description` attributes set an entry's feed text. See [Update entries](../components/interactive-elements#update-entries).
+<wc-update version="0.3.0" date="December 2026" type="added" tags="Added, Components">
+**Changelog filters and RSS:** `wc-update` entries get stable anchors and tagged changelogs get an automatic filter. With `url` set, each changelog page gets an RSS feed; `rss-title` and `rss-description` customize item text. See [Update entries](../components/interactive-elements#update-entries).
 </wc-update>
 
-<wc-update version="Unreleased" date="December 2026" type="added" tags="Added, Agents">
-**MCP tools, prompts and resources:** `docslit mcp <url>` and the generated `mcp-server.js` add `get_code_examples`, `get_navigation` and the `answer_from_docs` and `implement_with_docs` prompts. `docslit mcp <url>` also exposes each page as a `docs://page/<slug>` resource. See [MCP server](../ai-and-agents/mcp-server#reader-mode).
+<wc-update version="0.3.0" date="December 2026" type="added" tags="Added, Agents">
+**MCP tools, prompts and resources:** reader mode and generated `mcp-server.js` add code-example and navigation tools, documentation prompts, and `docs://page/<slug>` resources. See [MCP server](../ai-and-agents/mcp-server#reader-mode).
 </wc-update>
 
-<wc-update version="Unreleased" date="December 2026" type="fixed" tags="Fixed, Agents">
-**Agent file fixes:** on sites with `basePath`, URLs in `llms.txt`, the `.md` agent note and `agent.json` now include the base path. `docslit mcp <url>` no longer lists the `llms.txt` Optional links as pages, and the site search index no longer contains the "For AI agents" note. The build writes `.nojekyll` so GitHub Pages serves `.well-known/`.
+<wc-update version="0.3.0" date="December 2026" type="fixed" tags="Fixed, Agents">
+**Agent file fixes:** `basePath` is included in agent URLs; reader mode skips `llms.txt` optional links, and search excludes the "For AI agents" note. Builds add `.nojekyll` for GitHub Pages `.well-known/` files.
 </wc-update>
 
-<wc-update version="Unreleased" date="December 2026" type="added" tags="Added, Search and SEO">
-**SEO extras:** `seo.titleTemplate` sets the `<title>` of static pages and in-page navigation, for example `"%s | Acme Docs"`. Page JSON-LD now has a `publisher` Organization with `seo.organization`, the logo and your `footer.socials` as `sameAs`. See [Search and SEO](../writing-content/search-and-seo#page-titles).
+<wc-update version="0.3.0" date="December 2026" type="added" tags="Added, Search and SEO">
+**SEO extras:** `seo.titleTemplate` controls page titles; `seo.organization` adds a publisher to JSON-LD, with the logo and `footer.socials` as `sameAs`. See [Search and SEO](../writing-content/search-and-seo#page-titles).
 </wc-update>
 
-<wc-update version="Unreleased" date="December 2026" type="added" tags="Added, Customization">
-**Report an issue link:** set `issueUrl` to add a prefilled new-issue link next to "Edit this page". `true` derives it from a GitHub or GitLab `editUrl`. See [Site chrome](../customization/site-chrome#edit-and-issue-links).
+<wc-update version="0.3.0" date="December 2026" type="added" tags="Added, Customization">
+**Report an issue link:** `issueUrl` adds a prefilled link beside "Edit this page"; `true` derives the new-issue URL from a GitHub or GitLab `editUrl`. See [Site chrome](../customization/site-chrome#edit-and-issue-links).
 </wc-update>
 
-<wc-update version="Unreleased" date="December 2026" type="changed" tags="Changed, Customization">
-**Brand asset detection and monogram favicon:** when `favicon` or `logo` isn't set, DocsLit finds `favicon.*`, `logo.*` and `logo-dark.*` in the project root, `docs/assets/`, `assets/`, `public/` and `images/`. With no favicon, the build generates a monogram in your accent color. The bundled DocsLit favicon is gone. See [Logo](../customization/logo#automatic-detection).
+<wc-update version="0.3.0" date="December 2026" type="changed" tags="Changed, Customization">
+**Brand asset detection and monogram favicon:** DocsLit detects `favicon.*`, `logo.*` and `logo-dark.*` in common asset folders when unset. Without a favicon, the build generates an accent-colored site monogram. See [Logo](../customization/logo#automatic-detection).
 </wc-update>
 
-<wc-update version="Unreleased" date="December 2026" type="changed" tags="Changed, Performance">
-**Faster first image:** the first content image loads eagerly with `fetchpriority="high"`, and `wc-image` accepts `loading`, `decoding` and `fetchpriority`. See [Markdown basics](../writing-content/markdown-basics#images).
+<wc-update version="0.3.0" date="December 2026" type="changed" tags="Changed, Performance">
+**Faster first image:** the first content image loads eagerly with `fetchpriority="high"`. See [Markdown basics](../writing-content/markdown-basics#images).
 </wc-update>
 
-<wc-update version="Unreleased" date="December 2026" type="changed" tags="Changed, Search and SEO">
-**hreflang only for translated pages:** alternate-language tags now cover just the locales that have the page, plus the default locale and `x-default`. See [Internationalization](../customization/i18n#hreflang-tags).
+<wc-update version="0.3.0" date="December 2026" type="changed" tags="Changed, Performance">
+**Faster page rendering:** pages load a small core module and only the component families they use. Block components upgrade near the viewport, while deep links, table-of-contents jumps and printing render required content immediately. Search builds its index on first use; the full `docslit.js` bundle remains available. See [Why DocsLit](../getting-started/why-docslit#less-javascript-faster-pages).
 </wc-update>
 
-<wc-update version="Unreleased" date="December 2026" type="fixed" tags="Fixed, CLI">
-**Home page at docs/index.md:** a page named `index` now becomes the site's home page. Before, the build replaced its `index.html` with a redirect to `/index`, which looped.
+<wc-update version="0.3.0" date="December 2026" type="changed" tags="Changed, Search and SEO">
+**hreflang only for translated pages:** tags include only available locales, the default locale and `x-default`. See [Internationalization](../customization/i18n#hreflang-tags).
 </wc-update>
 
-<wc-update version="Unreleased" date="December 2026" type="added" tags="Added, Agents">
-**llms.txt for large sites:** `agents.llms.fullMaxChars` caps `llms-full.txt` at a page boundary and the build warns when it truncates. `agents.llms.indexMaxChars` splits a large `llms.txt` into `llms/<section>.txt` sub-indexes, and tabs get their own `<tab-id>/llms.txt`. `docslit mcp <url>` follows the sub-indexes. See [How agents read your site](../ai-and-agents/reading-agents#limits-for-large-sites).
+<wc-update version="0.3.0" date="December 2026" type="fixed" tags="Fixed, CLI">
+**docs/index.md:** no longer redirects to itself.
 </wc-update>
 
-<wc-update version="Unreleased" date="December 2026" type="added" tags="Added, Agents">
-**WebMCP tools (experimental):** set `agents.webmcp` to `true` and pages register `search_docs`, `get_current_page`, `read_page`, `get_site_overview` and `open_page` with the browser's WebMCP API. It works in Chrome and Edge behind a flag or origin trial. See [WebMCP tools](../ai-and-agents/reading-agents#webmcp-tools).
+<wc-update version="0.3.0" date="December 2026" type="added" tags="Added, Agents">
+**llms.txt for large sites:** `agents.llms.fullMaxChars` truncates `llms-full.txt` at a page boundary with a warning; `indexMaxChars` splits large indexes into section files. Tabs get their own indexes, which `docslit mcp <url>` follows. See [How agents read your site](../ai-and-agents/reading-agents#limits-for-large-sites).
 </wc-update>
 
-<wc-update version="Unreleased" date="December 2026" type="added" tags="Added, Agents">
-**Open in Claude Code and Codex, one-click MCP install:** the `contextual` menu accepts `claude-code`, `codex`, `cursor-mcp` and `vscode-mcp`, and `wc-prompt` `actions` accepts `claude-code` and `codex`. The default menu is unchanged. See [Contextual menu](../customization/contextual-menu).
+<wc-update version="0.3.0" date="December 2026" type="added" tags="Added, Agents">
+**WebMCP tools (experimental):** set `agents.webmcp` to `true` to register browser search, read and navigation tools. See [WebMCP tools](../ai-and-agents/reading-agents#webmcp-tools).
 </wc-update>
 
-<wc-update version="Unreleased" date="December 2026" type="fixed" tags="Fixed, Agents">
-**MCP install links with basePath:** the MCP install links and the copied command now include `basePath`.
+<wc-update version="0.3.0" date="December 2026" type="added" tags="Added, Agents">
+**Open in Claude Code and Codex, one-click MCP install:** the contextual menu accepts Claude Code, Codex, Cursor MCP and VS Code MCP actions; `wc-prompt` supports Claude Code and Codex. The default menu is unchanged. See [Contextual menu](../customization/contextual-menu).
 </wc-update>
 
-<wc-update version="Unreleased" date="December 2026" type="added" tags="Added, Customization">
-**More analytics presets:** `analytics.provider` accepts `clarity`, `hotjar`, `segment`, `mixpanel` and `amplitude`. Each also accepts `siteId` as an alias for its key, and page views follow in-site navigation. Custom scripts can listen for the `docslit:navigate` event. See [Analytics presets](../customization/site-chrome#analytics-presets).
+<wc-update version="0.3.0" date="December 2026" type="fixed" tags="Fixed, Agents">
+**Base-path MCP links:** install links and copied commands include `basePath`.
 </wc-update>
 
-<wc-update version="Unreleased" date="December 2026" type="added" tags="Added, Customization, Migration">
-**Mintlify CSS compatibility:** the stylesheet set by `css` can use Mintlify-style ids, classes and `[data-component-part]` hooks, which the build rewrites to DocsLit's elements and `::part()` selectors. Page regions carry `data-layout-item`, and `<html>` has `data-current-path`. Set `cssHooks` to `false` to turn the rewrite off. See [Custom CSS](../customization/custom-css).
+<wc-update version="0.3.0" date="December 2026" type="added" tags="Added, Customization">
+**More analytics presets:** `analytics.provider` accepts Clarity, Hotjar, Segment, Mixpanel and Amplitude; each supports `siteId` as a key alias and tracks in-site navigation. Custom scripts can listen for `docslit:navigate`. See [Analytics presets](../customization/site-chrome#analytics-presets).
 </wc-update>
 
-<wc-update version="Unreleased" date="December 2026" type="fixed" tags="Fixed, Search and SEO, Agents">
-**Search and agent files on translated sites:** search works on non-default languages. Each language now has its own `llms.txt`, `llms-full.txt`, `sitemap.md` and search index under `/<locale>/`.
+<wc-update version="0.3.0" date="December 2026" type="added" tags="Added, Customization, Migration">
+**Mintlify CSS compatibility:** stylesheets can use Mintlify ids, classes and `[data-component-part]` hooks; builds rewrite these to DocsLit elements and `::part()` selectors. Layout regions expose `data-layout-item`, and `<html>` exposes `data-current-path`. Set `cssHooks: false` to disable rewrites. See [Custom CSS](../customization/custom-css).
 </wc-update>
 
-<wc-update version="Unreleased" date="December 2026" type="fixed" tags="Fixed, Deployment, Agents">
-**Agent headers with docslit deploy --vercel:** the `vercel.json` it writes now includes the `Link` and `Content-Signal` headers.
+<wc-update version="0.3.0" date="December 2026" type="fixed" tags="Fixed, Search and SEO, Agents">
+**Translated sites:** each locale now has its own search index, `llms.txt`, `llms-full.txt` and `sitemap.md`; landing pages follow sidebar order.
 </wc-update>
 
-<wc-update version="Unreleased" date="December 2026" type="added" tags="Added, CLI">
+<wc-update version="0.3.0" date="December 2026" type="fixed" tags="Fixed, Deployment, Agents">
+**Vercel agent headers:** `docslit deploy --vercel` includes `Link` and `Content-Signal` headers.
+</wc-update>
+
+<wc-update version="0.3.0" date="December 2026" type="added" tags="Added, CLI">
 **Accessibility checks:** `docslit check a11y` runs axe-core in Chromium on every page of a built site, in light and dark themes, and exits with code 1 when a violation reaches `--fail-on`. See [Accessibility checks](../cli-reference/accessibility).
 </wc-update>
 
-<wc-update version="Unreleased" date="December 2026" type="added" tags="Added, Migration">
-**Mintlify compatibility mode:** run `docslit dev` or `docslit build` in a Mintlify repo with `docs.json` or `mint.json` and no `docslit.json`, and DocsLit converts it in the background and serves or builds the result. Pass `--no-compat` to turn it off. See [Try DocsLit without converting](../migration/from-mintlify#try-docslit-without-converting).
+<wc-update version="0.3.0" date="December 2026" type="added" tags="Added, Migration">
+**Mintlify compatibility mode:** run `docslit dev` or `build` in a Mintlify repo to convert and serve from a local cache; `--no-compat` disables this mode. See [Try DocsLit without converting](../migration/from-mintlify#try-docslit-without-converting).
 </wc-update>
 
-<wc-update version="Unreleased" date="December 2026" type="fixed" tags="Fixed, Components">
-**Accessibility fixes in components:** dimmed walkthrough steps and code lines, `wc-versions`, `wc-page-meta`, the `wc-visibility` badge and the `minimal`, `outlined` and `danger` button variants meet WCAG AA contrast in both themes. File trees use the disclosure pattern instead of orphaned tree items, scrollable tables are reachable with the keyboard, and the API playground's selects have labels. `wc-visibility` takes `audience` in place of `role`, which still works. Changelog tag filters have room below them, and `version="Unreleased"` no longer shows as "vUnreleased". See [Accessibility checks](../cli-reference/accessibility).
+<wc-update version="0.3.0" date="December 2026" type="fixed" tags="Fixed, Components">
+**Accessibility and component fixes:** dimmed walkthrough steps and code lines, `wc-versions`, `wc-page-meta`, the `wc-visibility` badge and the `minimal`, `outlined` and `danger` button variants meet WCAG AA contrast in both themes. File trees use the disclosure pattern instead of orphaned tree items, scrollable tables are reachable with the keyboard, and the API playground's selects have labels. `wc-visibility` takes `audience` in place of `role`, which still works. Changelog filters have proper spacing, and nonnumeric version labels no longer get a `v` prefix. See [Accessibility checks](../cli-reference/accessibility).
 </wc-update>
 
-<wc-update version="Unreleased" date="December 2026" type="fixed" tags="Fixed, CLI">
-**Playwright from your project:** `--pdf` and `check a11y` find Playwright and axe-core installed in your project when you run DocsLit with `npx`. See [Chapter PDF export](../deployment/chapter-pdf-export) and [Accessibility checks](../cli-reference/accessibility).
+<wc-update version="0.3.0" date="December 2026" type="fixed" tags="Fixed, CLI">
+**Project-local Playwright:** `--pdf` and `check a11y` find dependencies installed in your project when run with `npx`. See [Chapter PDF export](../deployment/chapter-pdf-export) and [Accessibility checks](../cli-reference/accessibility).
 </wc-update>
 
-<wc-update version="Unreleased" date="December 2026" type="fixed" tags="Fixed, Migration">
-**Files outside the project in imports:** `docslit import` and Mintlify compatibility mode copy only files inside the source project. An image, `logo`, `favicon`, `<Code src>` or snippet path that points outside it is reported as missing instead of being copied into your site. See [Import reference](../migration/import-reference).
+<wc-update version="0.3.0" date="December 2026" type="fixed" tags="Fixed, Migration">
+**Imports stay inside the source project:** external images, branding, code and snippets—including paths through symlinks—are not copied. Mintlify compatibility mode rejects cache paths outside the project or through symlinks. See [Import reference](../migration/import-reference).
 </wc-update>
 
-<wc-update version="Unreleased" date="December 2026" type="fixed" tags="Fixed, Migration">
+<wc-update version="0.3.0" date="December 2026" type="fixed" tags="Fixed, Migration">
 **Repository files in Mintlify imports:** `AGENTS.md`, `README.md` and similar files are no longer imported as pages. See [Import reference](../migration/import-reference#known-limits).
 </wc-update>
 

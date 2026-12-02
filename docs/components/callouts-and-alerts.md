@@ -159,12 +159,12 @@ Banners are notices that span the full width of the content area. Use them for a
 
 ```markdown
 <wc-banner type="info" dismissible>
-DocsLit v0.2 is now available. See the changelog for details.
+DocsLit v0.3.0 is now available. See the changelog for details.
 </wc-banner>
 ```
 
 <wc-banner type="info" dismissible>
-DocsLit v0.2 is now available. See the changelog for details.
+DocsLit v0.3.0 is now available. See the changelog for details.
 </wc-banner>
 
 <wc-banner type="warning" icon="triangle-alert">

@@ -27,6 +27,46 @@ Static builds generate an HTML page at `{slug}.html` for every page in your side
 
 Every link the build generates resolves from any page depth. Sidebar items, previous and next buttons, tab links, OpenAPI sidebar items and the Docs and API Reference mode links use absolute paths that include `basePath`, the locale and the version, such as `/docs/fr/1.0/get-started/sign-in`.
 
+### Page titles
+
+By default the `<title>` of a page is the page title, a dash and the site name. Set `seo.titleTemplate` to change it. `%s` is the page title and `%site%` is the site name:
+
+```json filename="docslit.json"
+{
+  "seo": {
+    "titleTemplate": "%s | Acme Docs"
+  }
+}
+```
+
+The template applies to the `<title>` of static pages and to the title while readers navigate inside the site. The `og:title` and `twitter:title` tags keep the plain page title.
+
+### Structured data
+
+Each page includes `TechArticle` JSON-LD with a `publisher` Organization:
+
+| Field | Value |
+|---|---|
+| `name` | `seo.organization.name`, or the site name |
+| `url` | `seo.organization.url`, or `url` |
+| `logo` | The absolute URL of your logo or favicon. Only when `url` is set and the logo isn't an external URL |
+| `sameAs` | The URLs in `footer.socials` |
+
+```json filename="docslit.json"
+{
+  "seo": {
+    "organization": {
+      "name": "Acme, Inc.",
+      "url": "https://acme.com"
+    }
+  }
+}
+```
+
+### Alternate languages
+
+Sites with `i18n` add `hreflang` tags to pages that have translations. See [Internationalization](../customization/i18n#hreflang-tags).
+
 ### Site root
 
 The site root `index.html` does not copy the first page. It redirects to the first page and carries a canonical link to it, so search engines never see two URLs with the same content. Each version root (`/<version>/`) and locale root (`/<locale>/`) works the same way.

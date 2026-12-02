@@ -44,6 +44,30 @@ All notable changes to DocsLit, organized by release.
 **Agent file fixes:** on sites with `basePath`, URLs in `llms.txt`, the `.md` agent note and `agent.json` now include the base path. `docslit mcp <url>` no longer lists the `llms.txt` Optional links as pages, and the site search index no longer contains the "For AI agents" note. The build writes `.nojekyll` so GitHub Pages serves `.well-known/`.
 </wc-update>
 
+<wc-update version="Unreleased" date="December 2026" type="added">
+**SEO extras:** `seo.titleTemplate` sets the `<title>` of static pages and in-page navigation, for example `"%s | Acme Docs"`. Page JSON-LD now has a `publisher` Organization with `seo.organization`, the logo and your `footer.socials` as `sameAs`. See [Search and SEO](../writing-content/search-and-seo#page-titles).
+</wc-update>
+
+<wc-update version="Unreleased" date="December 2026" type="added">
+**Report an issue link:** set `issueUrl` to add a prefilled new-issue link next to "Edit this page". `true` derives it from a GitHub or GitLab `editUrl`. See [Site chrome](../customization/site-chrome#edit-and-issue-links).
+</wc-update>
+
+<wc-update version="Unreleased" date="December 2026" type="changed">
+**Brand asset detection and monogram favicon:** when `favicon` or `logo` isn't set, DocsLit finds `favicon.*`, `logo.*` and `logo-dark.*` in the project root, `docs/assets/`, `assets/`, `public/` and `images/`. With no favicon, the build generates a monogram in your accent color. The bundled DocsLit favicon is gone. See [Logo](../customization/logo#automatic-detection).
+</wc-update>
+
+<wc-update version="Unreleased" date="December 2026" type="changed">
+**Faster first image:** the first content image loads eagerly with `fetchpriority="high"`, and `wc-image` accepts `loading`, `decoding` and `fetchpriority`. See [Markdown basics](../writing-content/markdown-basics#images).
+</wc-update>
+
+<wc-update version="Unreleased" date="December 2026" type="changed">
+**hreflang only for translated pages:** alternate-language tags now cover just the locales that have the page, plus the default locale and `x-default`. See [Internationalization](../customization/i18n#hreflang-tags).
+</wc-update>
+
+<wc-update version="Unreleased" date="December 2026" type="fixed">
+**Home page at docs/index.md:** a page named `index` now becomes the site's home page. Before, the build replaced its `index.html` with a redirect to `/index`, which looped.
+</wc-update>
+
 ## 0.2.2
 
 <wc-update version="0.2.2" date="November 2026" type="changed">

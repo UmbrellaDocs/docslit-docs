@@ -142,6 +142,20 @@ External footer links open in a new tab. The `socials` keys that get their own i
 
 `css` is copied into the build output and linked after the DocsLit theme stylesheet. `head` injects raw trusted HTML into `<head>`.
 
+## Edit and issue links
+
+`editUrl` adds an "Edit this page" link to every page. When you omit it, DocsLit tries to detect it from your git remote.
+
+Set `issueUrl` to add a "Report an issue" link next to it. A string is the base URL of a new-issue form. `true` derives it from a github.com or gitlab.com `editUrl`: `https://github.com/<owner>/<repo>/issues/new` or `https://gitlab.com/<group>/<project>/-/issues/new`.
+
+```json filename="docslit.json"
+{
+  "issueUrl": true
+}
+```
+
+The form opens with the title `Docs: <page title>` and a body that contains the page URL. A string `issueUrl` shows the link even when there's no `editUrl`. The default is no link.
+
 ## Analytics presets
 
 ```json

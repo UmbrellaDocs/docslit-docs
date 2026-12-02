@@ -7,7 +7,7 @@ readtime: 3 min read
 
 # Logo
 
-Set a custom logo in the navigation bar with the `logo` field in `docslit.json`. When no logo is configured, DocsLit uses the default favicon next to your site name.
+Set a custom logo in the navigation bar with the `logo` field in `docslit.json`. When no logo is configured, DocsLit looks for one in your project (see [Automatic detection](#automatic-detection)) and otherwise shows a generated monogram next to your site name.
 
 ## One logo
 
@@ -61,6 +61,22 @@ With the object form, the image is treated as a wordmark: the site name is **not
 <wc-callout type="tip" title="SVG preferred">
 SVG files stay sharp on all screen densities and are usually the smallest. For a square mark with a PNG, use about 32 by 32 or 64 by 64 pixels.
 </wc-callout>
+
+## Automatic detection
+
+When `logo` or `favicon` isn't set in `docslit.json`, DocsLit looks for the files in the project root first, then in `docs/assets/`, `assets/`, `public/` and `images/`:
+
+| Brand asset | File names |
+|---|---|
+| Favicon | `favicon.svg`, `favicon.ico`, `favicon.png` |
+| Logo | `logo.svg`, `logo.png` |
+| Dark-mode logo | `logo-dark.svg` or `logo-dark.png`, next to the logo |
+
+Explicit config always wins over detection.
+
+### Monogram favicon
+
+If no favicon is configured or found, the build writes a `favicon.svg`: the first letter of the site name in white on a rounded square in your theme's accent color. When the accent isn't a hex color, the square is `#111827`. The monogram is also the nav logo when you have no logo.
 
 ## Paths and URLs
 

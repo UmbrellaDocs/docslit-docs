@@ -104,7 +104,7 @@ See [code blocks](../components/code-blocks) for advanced features like filename
 ![Alt text](https://example.com/image.png)
 ```
 
-Place image files in your `docs/` directory and reference them with relative paths. On a site with [versioned docs](../customization/versioning), the build copies media into every version folder, so relative paths work in each version. Non-default versions use the media in your working tree. Images load lazily, readers can click one to zoom it, and the build adds width and height so the page does not jump while it loads.
+Place image files in your `docs/` directory and reference them with relative paths. On a site with [versioned docs](../customization/versioning), the build copies media into every version folder, so relative paths work in each version. Non-default versions use the media in your working tree. The first content image on a page loads eagerly with `fetchpriority="high"` and `decoding="auto"`, so the largest visible image appears sooner. Later images load lazily and decode asynchronously. If you set `loading` on the first image, DocsLit leaves it alone. Readers can click an image to zoom it, and the build adds width and height so the page does not jump while it loads.
 
 ### Dark-mode variants
 
@@ -144,6 +144,15 @@ The height in pixels.
 </wc-field>
 <wc-field name="no-zoom" type="boolean">
 Disable the click-to-zoom lightbox.
+</wc-field>
+<wc-field name="loading" type="string" default="lazy">
+`lazy` or `eager`. The build sets the first content image to `eager`.
+</wc-field>
+<wc-field name="decoding" type="string" default="async">
+`async`, `sync` or `auto`.
+</wc-field>
+<wc-field name="fetchpriority" type="string">
+`high`, `low` or `auto`.
 </wc-field>
 </wc-fields>
 

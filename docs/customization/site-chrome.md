@@ -140,7 +140,7 @@ External footer links open in a new tab. The `socials` keys that get their own i
 }
 ```
 
-`css` is copied into the build output and linked after the DocsLit theme stylesheet. `head` injects raw trusted HTML into `<head>`.
+`css` is copied into the build output and linked after the DocsLit theme stylesheet. `head` injects raw trusted HTML into `<head>`. For layout attributes, Mintlify-style hooks and `::part()` selectors, see [Custom CSS](custom-css).
 
 ## Edit and issue links
 
@@ -167,7 +167,35 @@ The form opens with the title `Docs: <page title>` and a body that contains the 
 }
 ```
 
-Supported providers: `plausible`, `fathom`, `ga4` (uses `measurementId`), `posthog` (uses `apiKey` / `host`).
+Supported providers: `plausible`, `fathom`, `ga4` (uses `measurementId`), `posthog` (uses `apiKey` / `host`), and the presets in the next table.
+
+| Provider | Key | Notes |
+|---|---|---|
+| `clarity` | `projectId` | |
+| `hotjar` | `siteId` | Must be numeric. |
+| `segment` | `writeKey` | Calls `analytics.page()` on each in-site navigation. |
+| `mixpanel` | `token` | Optional `apiHost`. The SDK tracks in-site navigation with `track_pageview: 'url-with-path'`. |
+| `amplitude` | `apiKey` | Optional `serverZone`, `US` or `EU`. Page views autocapture path changes. |
+
+Each of these also accepts `siteId` as an alias for its key. For example, a Mixpanel project in the EU:
+
+```json
+{
+  "analytics": {
+    "provider": "mixpanel",
+    "token": "YOUR_PROJECT_TOKEN",
+    "apiHost": "https://api-eu.mixpanel.com"
+  }
+}
+```
+
+For your own analytics script, listen for `docslit:navigate`. DocsLit fires it as a `CustomEvent` on `document` after each client-side page load, with `detail.page` (the page id) and `detail.path` (the URL path). It doesn't fire for the first page load, so record that view yourself.
+
+```js
+document.addEventListener('docslit:navigate', (event) => {
+  console.log('page view', event.detail.path);
+});
+```
 
 ## Base path (GitHub Pages)
 

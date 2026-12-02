@@ -79,7 +79,8 @@
         "customization/announcement-banner",
         "customization/feedback-widget",
         "customization/custom-components",
-        "customization/versioning"
+        "customization/versioning",
+        "customization/custom-css"
       ]
     },
     {

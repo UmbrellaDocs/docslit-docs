@@ -84,6 +84,22 @@ All notable changes to DocsLit, organized by release.
 **MCP install links with basePath:** the MCP install links and the copied command now include `basePath`.
 </wc-update>
 
+<wc-update version="Unreleased" date="December 2026" type="added">
+**More analytics presets:** `analytics.provider` accepts `clarity`, `hotjar`, `segment`, `mixpanel` and `amplitude`. Each also accepts `siteId` as an alias for its key, and page views follow in-site navigation. Custom scripts can listen for the `docslit:navigate` event. See [Analytics presets](../customization/site-chrome#analytics-presets).
+</wc-update>
+
+<wc-update version="Unreleased" date="December 2026" type="added">
+**Mintlify CSS compatibility:** the stylesheet set by `css` can use Mintlify-style ids, classes and `[data-component-part]` hooks, which the build rewrites to DocsLit's elements and `::part()` selectors. Page regions carry `data-layout-item`, and `<html>` has `data-current-path`. Set `cssHooks` to `false` to turn the rewrite off. See [Custom CSS](../customization/custom-css).
+</wc-update>
+
+<wc-update version="Unreleased" date="December 2026" type="fixed">
+**Search and agent files on translated sites:** search works on non-default languages. Each language now has its own `llms.txt`, `llms-full.txt`, `sitemap.md` and search index under `/<locale>/`.
+</wc-update>
+
+<wc-update version="Unreleased" date="December 2026" type="fixed">
+**Agent headers with docslit deploy --vercel:** the `vercel.json` it writes now includes the `Link` and `Content-Signal` headers.
+</wc-update>
+
 ## 0.2.2
 
 <wc-update version="0.2.2" date="November 2026" type="changed">

@@ -11,6 +11,8 @@ Use steps to guide readers through sequential procedures. Steps auto-number them
 
 ## Basic steps
 
+Style a step's parts with `::part()`: `number`, `title` and `content`. See [Custom CSS](../customization/custom-css#component-parts).
+
 ```markdown
 <wc-steps>
 <wc-step title="Create a project">

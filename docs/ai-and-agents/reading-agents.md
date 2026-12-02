@@ -28,6 +28,8 @@ Agents do better with clean Markdown than with scraped HTML. Every `docslit buil
 
 For a site with `versions`, each version has its own `llms.txt`, `llms-full.txt`, `search-index.json` and Markdown files in a folder named after the version. The root `llms.txt` becomes a version index.
 
+On a site with `i18n`, the default language is served at the root and every other language has its own `llms.txt`, `llms-full.txt`, `sitemap.md` and `search-index.json` under `/<locale>/`.
+
 Every page also carries a short agent directive, in the HTML and in the `.md` file. It points to `llms.txt` and to the page's own Markdown URL, following the [Agent-Friendly Documentation Spec](https://agentdocsspec.com/spec/). The `<head>` of every static page has a `<link rel="alternate" type="text/markdown">` that points at the page's `.md` file, so an agent that has the HTML can find the Markdown.
 
 ### llms.txt
@@ -201,7 +203,7 @@ GitHub Pages and plain object storage cannot negotiate content. Agents can still
 
 ## HTTP headers and discovery
 
-The build writes header rules to `_headers` (Netlify and Cloudflare Pages) and to `vercel.json` (Vercel). They apply only on hosts that read those files. GitHub Pages ignores them. The `vercel.json` that `docslit deploy --vercel` writes carries only the `.md` rules, the content type and `noindex`, not the `Link` or `Content-Signal` headers.
+The build writes header rules to `_headers` (Netlify and Cloudflare Pages) and to `vercel.json` (Vercel). They apply only on hosts that read those files. GitHub Pages ignores them. The `vercel.json` that `docslit deploy --vercel` writes carries the same rules, including the `Link` and `Content-Signal` headers.
 
 - `.md` files are served as `text/markdown; charset=utf-8` with `X-Robots-Tag: noindex`, which keeps the Markdown copies out of search results.
 - Every path gets a `Link` header that points at `llms.txt` with `rel="describedby llms-txt"`. When skills output is on, the same header also points at `/.well-known/agent-skills/index.json` with `rel="agent-skills"`. Both URLs include `basePath` when you set one.

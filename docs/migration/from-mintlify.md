@@ -127,7 +127,7 @@ Page frontmatter changes as well:
 - **Tabs sync by default in Mintlify.** The importer adds `sync="mintlify"` to every `Tabs` so readers keep their choice across the site. Pass `sync={false}` in your source to opt out.
 - **Icons are resolved at build time.** Lucide and Font Awesome names, `fa-brands fa-github` classes and emoji pass through unchanged. See [Icons](../components/icons).
 - **Hidden pages are built.** A page with `hidden: true` is kept, built and reachable, but left out of the sidebar, search and sitemap.
-- **A new look.** Colors and fonts become a theme, not CSS variables. Google font families from `fonts` get a `<link>` in `head`. Custom CSS written against Mintlify's `--mint-*` variables or class names does not carry over, so restyle with [design tokens](../customization/design-tokens).
+- **A new look.** Colors and fonts become a theme, not CSS variables. Google font families from `fonts` get a `<link>` in `head`. Custom CSS written against Mintlify's `--mint-*` variables does not carry over, so restyle with [design tokens](../customization/design-tokens). Selectors that use Mintlify's ids, classes and `data-component-part` hooks keep working in the file set by `css`. See [Custom CSS](../customization/custom-css#mintlify-style-hooks).
 
 ## Known limits
 

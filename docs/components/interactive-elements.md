@@ -177,6 +177,8 @@ The site-level feed covers pages whose id starts with `changelog/` or `blog/`, w
 
 ## Copyable prompts
 
+Style a prompt's parts with `::part()`: `body`, `description`, `actions` and `copy-button`. See [Custom CSS](../customization/custom-css#component-parts).
+
 `wc-prompt` shows a prompt that readers can copy into an AI assistant, or open directly in one. The text between the tags is what gets copied.
 
 ```markdown

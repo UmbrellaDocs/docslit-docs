@@ -11,6 +11,8 @@ DocsLit provides enhanced code blocks with syntax highlighting, filenames, copy 
 
 ## Basic code block
 
+Style a code block's parts with `::part()`: `root`, `header` and `copy-button`. A code group has `root`, `tab-bar`, `tab-content` and `copy-button`. See [Custom CSS](../customization/custom-css#component-parts).
+
 Use standard fenced code blocks with a language identifier:
 
 ````markdown

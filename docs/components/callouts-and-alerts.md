@@ -13,6 +13,8 @@ Use callouts to highlight important information, warnings, tips, and notes. They
 
 ## Basic callout
 
+Style a callout's parts with `::part()`: `root`, `icon` and `content`. See [Custom CSS](../customization/custom-css#component-parts).
+
 ```markdown
 <wc-callout type="info" title="Good to know">
 DocsLit generates a search index automatically on every build.

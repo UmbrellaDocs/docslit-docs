@@ -191,6 +191,8 @@ Work through `items` in order, then run `docslit validate --strict` and `docslit
 
 ## Known limits
 
+- **Files outside the source project** are never copied. An image, `logo`, `favicon`, `<Code src>` or snippet path that resolves outside the project, including through a symbolic link, is reported as a missing asset.
+- **Repository files** are not imported as pages. A Mintlify import skips `README.md`, `CHANGELOG.md`, `LICENSE.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` and `SECURITY.md`.
 - **Versions become tabs.** DocsLit versions are git branches. See [Versioning](../customization/versioning).
 - **Languages.** Only the first language is converted. See [Internationalization](../customization/i18n).
 - **Pattern redirects** are carried over, in the array form when needed. Rules that DocsLit rejects are skipped and reported as `redirect-invalid`.

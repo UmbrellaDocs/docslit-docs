@@ -103,6 +103,9 @@ The server watches `docs/`, `components/`, `docslit.json`, your brand theme file
 <wc-field name="--port" type="number" default="3000">
 The port number for the dev server.
 </wc-field>
+<wc-field name="--no-compat" type="flag">
+Turn off Mintlify compatibility mode. See [Try DocsLit without converting](../migration/from-mintlify#try-docslit-without-converting).
+</wc-field>
 <wc-field name="--theme-picker" type="flag">
 Show a floating **Theme** control to try every theme, palette and mode on your own content. It is for development only and is never written to a build. To ship it in a built site, set `themePicker` in `docslit.json`. See [Themes](../customization/theming#try-themes-live).
 </wc-field>
@@ -166,7 +169,7 @@ Print detailed per-page build logs.
 Skip CSS and JavaScript minification. Useful when inspecting the output.
 </wc-field>
 <wc-field name="--pdf" type="flag">
-Generate chapter, page and full documentation PDFs. Requires Playwright (`npm install -D playwright` and `npx playwright install chromium`).
+Generate chapter, page and full documentation PDFs. Requires Playwright (`npm install -D playwright` and `npx playwright install chromium`). DocsLit finds Playwright in your project even when you run it with `npx`.
 </wc-field>
 <wc-field name="--no-pdf" type="flag">
 Skip PDF generation even when `pdf.enabled` is `true` in `docslit.json`.
@@ -181,6 +184,44 @@ PDF output directory inside `--out`. Overrides `pdf.outputDir` in config.
 Open Graph images are the slowest and largest generator, so they are off unless you ask for them. Pages keep their `og:title` and `og:description` tags either way. Skip other generators with `--no-search-index`, `--no-llms-txt`, `--no-mcp` and `--no-sitemap`, and set the same switches persistently in the `build` object in `docslit.json`. See [Project structure](../getting-started/project-structure#configuration-file).
 
 `--incremental` reuses parsed and rendered pages, minified assets and OG images, and writes only files that changed. It removes stale generated pages, OG images, redirects and tracked generator outputs only when you have not modified them. Modified or untracked files are kept, and stale output from older DocsLit versions can remain, so run a clean build when you need guaranteed clean output. Use `--profile` to see where the time goes.
+
+## check
+
+Run checks against a built site. The available check is `a11y`.
+
+<wc-endpoint method="GET" url="docslit check a11y"></wc-endpoint>
+
+```bash
+docslit build
+docslit check a11y
+docslit check a11y --level wcag21aa --format github
+```
+
+Runs axe-core in Chromium on every page, in light and dark themes. It needs `npm install -D playwright axe-core` and `npx playwright install chromium` in your project, and a built site. See [Accessibility checks](accessibility).
+
+<wc-fields header="Options">
+<wc-field name="--out" type="string" default="dist">
+The built site directory to check.
+</wc-field>
+<wc-field name="--level" type="string" default="wcag2aa">
+`wcag2a`, `wcag2aa`, `wcag21aa` or `wcag22aa`.
+</wc-field>
+<wc-field name="--theme" type="string" default="both">
+`light`, `dark` or `both`.
+</wc-field>
+<wc-field name="--pages" type="string">
+Comma-separated page ids to check.
+</wc-field>
+<wc-field name="--max" type="number">
+Check at most this many pages.
+</wc-field>
+<wc-field name="--format" type="string" default="text">
+`text`, `json` or `github`.
+</wc-field>
+<wc-field name="--fail-on" type="string" default="serious">
+`minor`, `moderate`, `serious` or `critical`. Exits with code 1 when a violation is at or above this impact.
+</wc-field>
+</wc-fields>
 
 ## cache
 

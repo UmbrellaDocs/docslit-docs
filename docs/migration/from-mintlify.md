@@ -9,6 +9,21 @@ readtime: 7 min read
 
 DocsLit is open source, built for AI agents, and designed so that a Mintlify project moves over in one command. The importer reads your `docs.json` (or legacy `mint.json`), converts every MDX page and component, rewrites links and assets, maps your navigation, branding and redirects, validates the result and writes a report of everything that needs a human.
 
+## Try DocsLit without converting
+
+In a Mintlify repo that has a `docs.json` or `mint.json` and no `docslit.json`, run:
+
+```bash
+npx docslit dev
+npx docslit build
+```
+
+DocsLit converts the project in the background into `node_modules/.cache/docslit/mintlify/` with the same converter as `docslit import`, then serves or builds from there. Build output goes to the `dist/` folder of your repo.
+
+`dev` converts again when you edit `.mdx` or `.md` files, `docs.json`, snippets or images. If a conversion fails, it keeps serving the last good version. Pass `--no-compat` to turn this off.
+
+Use compatibility mode to try DocsLit and preview your site. To switch for good, run `docslit import` as described below. It writes a real DocsLit project and the full migration report.
+
 ## Quick start
 
 <wc-var name="MINTLIFY_DIR" default="my-mintlify-docs"></wc-var>

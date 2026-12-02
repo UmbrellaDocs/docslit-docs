@@ -116,7 +116,8 @@
       "pages": [
         "cli-reference/commands",
         "cli-reference/validation",
-        "cli-reference/lint"
+        "cli-reference/lint",
+        "cli-reference/accessibility"
       ]
     },
     {

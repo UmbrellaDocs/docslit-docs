@@ -100,6 +100,26 @@ All notable changes to DocsLit, organized by release.
 **Agent headers with docslit deploy --vercel:** the `vercel.json` it writes now includes the `Link` and `Content-Signal` headers.
 </wc-update>
 
+<wc-update version="Unreleased" date="December 2026" type="added" tags="Added, CLI">
+**Accessibility checks:** `docslit check a11y` runs axe-core in Chromium on every page of a built site, in light and dark themes, and exits with code 1 when a violation reaches `--fail-on`. See [Accessibility checks](../cli-reference/accessibility).
+</wc-update>
+
+<wc-update version="Unreleased" date="December 2026" type="added" tags="Added, Migration">
+**Mintlify compatibility mode:** run `docslit dev` or `docslit build` in a Mintlify repo with `docs.json` or `mint.json` and no `docslit.json`, and DocsLit converts it in the background and serves or builds the result. Pass `--no-compat` to turn it off. See [Try DocsLit without converting](../migration/from-mintlify#try-docslit-without-converting).
+</wc-update>
+
+<wc-update version="Unreleased" date="December 2026" type="fixed" tags="Fixed, CLI">
+**Playwright from your project:** `--pdf` and `check a11y` find Playwright and axe-core installed in your project when you run DocsLit with `npx`. See [Chapter PDF export](../deployment/chapter-pdf-export) and [Accessibility checks](../cli-reference/accessibility).
+</wc-update>
+
+<wc-update version="Unreleased" date="December 2026" type="fixed" tags="Fixed, Migration">
+**Files outside the project in imports:** `docslit import` and Mintlify compatibility mode copy only files inside the source project. An image, `logo`, `favicon`, `<Code src>` or snippet path that points outside it is reported as missing instead of being copied into your site. See [Import reference](../migration/import-reference).
+</wc-update>
+
+<wc-update version="Unreleased" date="December 2026" type="fixed" tags="Fixed, Migration">
+**Repository files in Mintlify imports:** `AGENTS.md`, `README.md` and similar files are no longer imported as pages. See [Import reference](../migration/import-reference#known-limits).
+</wc-update>
+
 ## 0.2.2
 
 <wc-update version="0.2.2" date="November 2026" type="changed" tags="Changed, Performance">

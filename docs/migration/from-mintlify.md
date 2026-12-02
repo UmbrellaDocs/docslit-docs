@@ -9,6 +9,21 @@ readtime: 7 min read
 
 DocsLit is open source, built for AI agents, and designed so that a Mintlify project moves over in one command. The importer reads your `docs.json` (or legacy `mint.json`), converts every MDX page and component, rewrites links and assets, maps your navigation, branding and redirects, validates the result and writes a report of everything that needs a human.
 
+## Try DocsLit without converting
+
+In a Mintlify repo that has a `docs.json` or `mint.json` and no `docslit.json`, run:
+
+```bash
+npx docslit dev
+npx docslit build
+```
+
+DocsLit converts the project in the background into `node_modules/.cache/docslit/mintlify/` with the same converter as `docslit import`, then serves or builds from there. The cache stays inside your project and refuses paths that traverse symlinks. Build output goes to the `dist/` folder of your repo.
+
+`dev` converts again when you edit `.mdx` or `.md` files, `docs.json`, snippets or images. If a conversion fails, it keeps serving the last good version. Pass `--no-compat` to turn this off.
+
+Use compatibility mode to try DocsLit and preview your site. To switch for good, run `docslit import` as described below. It writes a real DocsLit project and the full migration report.
+
 ## Quick start
 
 <wc-var name="MINTLIFY_DIR" default="my-mintlify-docs"></wc-var>
@@ -127,7 +142,7 @@ Page frontmatter changes as well:
 - **Tabs sync by default in Mintlify.** The importer adds `sync="mintlify"` to every `Tabs` so readers keep their choice across the site. Pass `sync={false}` in your source to opt out.
 - **Icons are resolved at build time.** Lucide and Font Awesome names, `fa-brands fa-github` classes and emoji pass through unchanged. See [Icons](../components/icons).
 - **Hidden pages are built.** A page with `hidden: true` is kept, built and reachable, but left out of the sidebar, search and sitemap.
-- **A new look.** Colors and fonts become a theme, not CSS variables. Google font families from `fonts` get a `<link>` in `head`. Custom CSS written against Mintlify's `--mint-*` variables or class names does not carry over, so restyle with [design tokens](../customization/design-tokens).
+- **A new look.** Colors and fonts become a theme, not CSS variables. Google font families from `fonts` get a `<link>` in `head`. Custom CSS written against Mintlify's `--mint-*` variables does not carry over, so restyle with [design tokens](../customization/design-tokens). Selectors that use Mintlify's ids, classes and `data-component-part` hooks keep working in the file set by `css`. See [Custom CSS](../customization/custom-css#mintlify-style-hooks).
 
 ## Known limits
 
@@ -135,7 +150,7 @@ The importer is honest about what it cannot convert. Each of these appears in `M
 
 - **Versions become tabs.** DocsLit versions are git branches. The default import makes one tab per Mintlify version in a single site. To get a version selector, split each version onto its own branch and configure `versions`. See [Versioning](../customization/versioning).
 - **Languages.** The first language is converted, and the pages of the others are kept as hidden pages. DocsLit uses a `docs.<locale>/` folder per language. See [Internationalization](../customization/i18n).
-- **Wildcard redirects.** Patterns such as `/old/:slug*` are skipped. Add one explicit redirect per path.
+- **Pattern redirects.** Patterns such as `/old/:slug*` are carried over. A rule that DocsLit rejects is skipped and reported as `redirect-invalid`. Add one explicit redirect per path for those. GitHub Pages ignores pattern redirects. See [Redirects](../customization/site-chrome#redirects).
 - **Custom JavaScript and React components.** A component with no DocsLit equivalent stays in the page inside a warning callout titled "Unconverted component", never dropped. Replace it with Markdown, a reusable snippet, or a [custom component](../customization/custom-components).
 - **Analytics and integrations without a preset** (such as Intercom) are listed. Paste the vendor's snippet into `head`.
 - **Content gated by login, roles or groups** cannot exist on a static site. It is removed and reported.

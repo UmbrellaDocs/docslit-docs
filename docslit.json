@@ -5,7 +5,7 @@
   "description": "Documentation for DocsLit — build beautiful docs with Markdown and web components",
   "editUrl": "https://www.draftview.app/edit?url=https://github.com/UmbrellaDocs/docslit-docs/blob/main/docs",
   "announcement": {
-    "message": "DocsLit v0.2.0 is out: six themes, Mintlify and Fern component parity, tabs and anchors, and a one-command importer. <a href=\"changelog/whats-new\">See what's new</a>",
+    "message": "DocsLit v0.3.0 is out: agent skills and discovery, zero-config projects, accessibility checks, and faster pages. <a href=\"changelog/whats-new\">See what's new</a>",
     "type": "info"
   },
   "sidebar": [
@@ -26,7 +26,8 @@
         "ai-and-agents/mcp-server",
         "ai-and-agents/agent-setup",
         "ai-and-agents/machine-readable-cli",
-        "ai-and-agents/reading-agents"
+        "ai-and-agents/reading-agents",
+        "ai-and-agents/agent-skills"
       ]
     },
     {
@@ -78,7 +79,8 @@
         "customization/announcement-banner",
         "customization/feedback-widget",
         "customization/custom-components",
-        "customization/versioning"
+        "customization/versioning",
+        "customization/custom-css"
       ]
     },
     {
@@ -114,7 +116,8 @@
       "pages": [
         "cli-reference/commands",
         "cli-reference/validation",
-        "cli-reference/lint"
+        "cli-reference/lint",
+        "cli-reference/accessibility"
       ]
     },
     {
@@ -207,18 +210,18 @@
     ]
   },
   "versions": {
-    "default": "0.2",
+    "default": "0.3",
     "list": [
       {
-        "version": "0.2",
+        "version": "0.3",
         "branch": "main",
         "tag": "Latest"
       }
     ]
   },
   "redirects": {
-    "/integrations/skills": "/0.2/ai-and-agents/agent-setup",
-    "/0.2/integrations/skills": "/0.2/ai-and-agents/agent-setup"
+    "/integrations/skills": "/0.3/ai-and-agents/agent-setup",
+    "/0.2/integrations/skills": "/0.3/ai-and-agents/agent-setup"
   },
   "themePicker": true
 }

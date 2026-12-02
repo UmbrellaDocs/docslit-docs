@@ -15,8 +15,8 @@ DocsLit's versioning is branch-based. Each version of your documentation lives o
 
 <wc-mermaid>
 graph LR
-    A[main branch] -->|"Latest (0.2)"| B[Build v0.2]
-    C[v0.1 branch] -->|"Previous"| D[Build v0.1]
+    A[main branch] -->|"Latest (0.3)"| B[Build v0.3]
+    C[v0.2 branch] -->|"Previous"| D[Build v0.2]
     B --> E[dist/]
     D --> E
 </wc-mermaid>
@@ -29,10 +29,10 @@ Add a `versions` object to your `docslit.json`:
 {
   "name": "My Product",
   "versions": {
-    "default": "0.2",
+    "default": "0.3",
     "list": [
       {
-        "version": "0.2",
+        "version": "0.3",
         "branch": "main",
         "tag": "Latest"
       },
@@ -78,8 +78,8 @@ Write and update documentation on the `main` branch. This always represents the 
 When you release a new version of your product, create a branch from `main`:
 
 ```bash
-git checkout -b v0.2
-git push origin v0.2
+git checkout -b v0.3
+git push origin v0.3
 ```
 
 </wc-step>
@@ -119,13 +119,13 @@ Versioned builds produce a directory structure with each version in its own fold
 <wc-files>
 <wc-dir name="dist" open>
 <wc-file name="index.html"></wc-file>
-<wc-dir name="0.2" open>
+<wc-dir name="0.3" open>
 <wc-file name="index.html"></wc-file>
 <wc-file name="introduction.html"></wc-file>
 <wc-file name="introduction.md"></wc-file>
 <wc-file name="sitemap.xml"></wc-file>
 </wc-dir>
-<wc-dir name="0.1">
+<wc-dir name="0.2">
 <wc-file name="index.html"></wc-file>
 <wc-file name="introduction.html"></wc-file>
 <wc-file name="introduction.md"></wc-file>

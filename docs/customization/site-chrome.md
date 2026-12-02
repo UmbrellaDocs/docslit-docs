@@ -140,7 +140,21 @@ External footer links open in a new tab. The `socials` keys that get their own i
 }
 ```
 
-`css` is copied into the build output and linked after the DocsLit theme stylesheet. `head` injects raw trusted HTML into `<head>`.
+`css` is copied into the build output and linked after the DocsLit theme stylesheet. `head` injects raw trusted HTML into `<head>`. For layout attributes, Mintlify-style hooks and `::part()` selectors, see [Custom CSS](custom-css).
+
+## Edit and issue links
+
+`editUrl` adds an "Edit this page" link to every page. When you omit it, DocsLit tries to detect it from your git remote.
+
+Set `issueUrl` to add a "Report an issue" link next to it. A string is the base URL of a new-issue form. `true` derives it from a github.com or gitlab.com `editUrl`: `https://github.com/<owner>/<repo>/issues/new` or `https://gitlab.com/<group>/<project>/-/issues/new`.
+
+```json filename="docslit.json"
+{
+  "issueUrl": true
+}
+```
+
+The form opens with the title `Docs: <page title>` and a body that contains the page URL. A string `issueUrl` shows the link even when there's no `editUrl`. The default is no link.
 
 ## Analytics presets
 
@@ -153,7 +167,35 @@ External footer links open in a new tab. The `socials` keys that get their own i
 }
 ```
 
-Supported providers: `plausible`, `fathom`, `ga4` (uses `measurementId`), `posthog` (uses `apiKey` / `host`).
+Supported providers: `plausible`, `fathom`, `ga4` (uses `measurementId`), `posthog` (uses `apiKey` / `host`), and the presets in the next table.
+
+| Provider | Key | Notes |
+|---|---|---|
+| `clarity` | `projectId` | |
+| `hotjar` | `siteId` | Must be numeric. |
+| `segment` | `writeKey` | Calls `analytics.page()` on each in-site navigation. |
+| `mixpanel` | `token` | Optional `apiHost`. The SDK tracks in-site navigation with `track_pageview: 'url-with-path'`. |
+| `amplitude` | `apiKey` | Optional `serverZone`, `US` or `EU`. Page views autocapture path changes. |
+
+Each of these also accepts `siteId` as an alias for its key. For example, a Mixpanel project in the EU:
+
+```json
+{
+  "analytics": {
+    "provider": "mixpanel",
+    "token": "YOUR_PROJECT_TOKEN",
+    "apiHost": "https://api-eu.mixpanel.com"
+  }
+}
+```
+
+For your own analytics script, listen for `docslit:navigate`. DocsLit fires it as a `CustomEvent` on `document` after each client-side page load, with `detail.page` (the page id) and `detail.path` (the URL path). It doesn't fire for the first page load, so record that view yourself.
+
+```js
+document.addEventListener('docslit:navigate', (event) => {
+  console.log('page view', event.detail.path);
+});
+```
 
 ## Base path (GitHub Pages)
 
@@ -183,3 +225,53 @@ docslit deploy --github-pages
 ```
 
 You can also set frontmatter `redirect: /new-path` on a page. Builds emit meta-refresh stubs plus `_redirects` and `vercel.json` entries.
+
+### Array form
+
+The object form is always permanent. To set the status or use patterns, write `redirects` as an array. `permanent` defaults to `true`, which sends a 301. Set it to `false` for a 302.
+
+```json
+{
+  "redirects": [
+    { "source": "/beta", "destination": "/getting-started/introduction", "permanent": false }
+  ]
+}
+```
+
+### Pattern syntax
+
+A `source` can contain these patterns:
+
+| Pattern | Matches |
+|---|---|
+| `:name` | One path segment |
+| `:name*` | The rest of the path, which can be empty. It must be the last part of the source |
+| `*` | The rest of the path. It must be the last part of the source |
+
+A `destination` can reuse the captures with `:name`, `:name*`, `*`, or `:splat` for the rest of the path.
+
+This example moves a whole folder and keeps one page at its old place:
+
+```json
+{
+  "redirects": [
+    { "source": "/guides/legacy-setup", "destination": "/getting-started/quickstart" },
+    { "source": "/guides/:slug*", "destination": "/docs/:slug*" }
+  ]
+}
+```
+
+`/guides/legacy-setup` goes to the quickstart, and `/guides/auth/tokens` goes to `/docs/auth/tokens`. The exact rule wins because exact rules are written first.
+
+### How each host handles redirects
+
+- Exact rules get an HTML redirect page. Pattern rules don't.
+- `_redirects` (Netlify and Cloudflare Pages) lists exact rules first, then patterns. A rest capture is written as `*` and `:splat`. The status is 301, or 302 when `permanent` is `false`.
+- `vercel.json` writes a rest capture as `:splat*` and passes `permanent` through.
+- GitHub Pages ignores pattern redirects. The build prints a note when your config has them.
+
+See [Static hosting](../deployment/static-hosting#redirects-and-headers-by-host).
+
+### Validate checks
+
+`docslit validate` reports two codes. `redirect-invalid` means a bad pattern, a rest capture that isn't last, or a destination that uses a capture the source doesn't have. `redirect-target-missing` means an exact internal destination isn't a known page or redirect source. Validation understands `basePath`, version and locale prefixes. The build skips invalid rules with a warning.

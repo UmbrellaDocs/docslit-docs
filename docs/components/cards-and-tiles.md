@@ -11,6 +11,8 @@ Use cards and tiles to create navigation grids, feature highlights, and content 
 
 ## Cards
 
+Style a card's parts with `::part()`: `image`, `icon`, `title`, `content` and `cta`. See [Custom CSS](../customization/custom-css#component-parts).
+
 Cards are clickable containers with an optional icon, image and title. The text inside the tags is the description:
 
 ```markdown

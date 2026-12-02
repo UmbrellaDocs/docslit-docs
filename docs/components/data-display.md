@@ -257,11 +257,20 @@ Show feature availability with `wc-visibility`:
 
 ```markdown
 <wc-visibility version="0.2"></wc-visibility>
-<wc-visibility role="admin"></wc-visibility>
+<wc-visibility audience="admin"></wc-visibility>
 ```
 
 <wc-visibility version="0.2"></wc-visibility>
-<wc-visibility role="admin"></wc-visibility>
+<wc-visibility audience="admin"></wc-visibility>
+
+<wc-fields header="wc-visibility">
+<wc-field name="version" type="string">
+The version the content applies to.
+</wc-field>
+<wc-field name="audience" type="string">
+The audience or user role the content applies to, such as `admin`. The older name `role` also works, but `audience` avoids a clash with the ARIA `role` attribute.
+</wc-field>
+</wc-fields>
 
 ## Page metadata
 

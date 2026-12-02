@@ -13,6 +13,8 @@ Use callouts to highlight important information, warnings, tips, and notes. They
 
 ## Basic callout
 
+Style a callout's parts with `::part()`: `root`, `icon` and `content`. See [Custom CSS](../customization/custom-css#component-parts).
+
 ```markdown
 <wc-callout type="info" title="Good to know">
 DocsLit generates a search index automatically on every build.
@@ -157,12 +159,12 @@ Banners are notices that span the full width of the content area. Use them for a
 
 ```markdown
 <wc-banner type="info" dismissible>
-DocsLit v0.2 is now available. See the changelog for details.
+DocsLit v0.3.0 is now available. See the changelog for details.
 </wc-banner>
 ```
 
 <wc-banner type="info" dismissible>
-DocsLit v0.2 is now available. See the changelog for details.
+DocsLit v0.3.0 is now available. See the changelog for details.
 </wc-banner>
 
 <wc-banner type="warning" icon="triangle-alert">

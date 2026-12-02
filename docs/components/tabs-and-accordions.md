@@ -11,6 +11,8 @@ Use tabs to organize alternative content (like platform-specific instructions) a
 
 ## Tabs
 
+Style tabs with `::part()`: `tab-bar`, `tab` and `panel`. Accordions and expandables have `summary` and `content`. See [Custom CSS](../customization/custom-css#component-parts).
+
 Tabs let readers switch between related content panels without leaving the page:
 
 ````markdown

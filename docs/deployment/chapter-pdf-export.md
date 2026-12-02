@@ -20,6 +20,8 @@ npm install -D playwright
 npx playwright install chromium
 ```
 
+DocsLit finds Playwright in your project even when you run it with `npx`.
+
 Build with PDFs:
 
 ```bash

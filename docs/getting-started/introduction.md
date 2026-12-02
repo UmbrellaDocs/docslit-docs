@@ -13,7 +13,7 @@ DocsLit is a documentation framework that combines Markdown with interactive web
 
 <wc-tiles>
 <wc-tile icon="zap" title="Zero config" description="Write Markdown, run one command, get a production-ready docs site." href="getting-started/quickstart"></wc-tile>
-<wc-tile icon="grid" title="58 components" description="Callouts, code blocks, tabs, API testers, and more, all built in." href="components/callouts-and-alerts"></wc-tile>
+<wc-tile icon="grid" title="67 components" description="Callouts, code blocks, tabs, API testers, and more, all built in." href="components/callouts-and-alerts"></wc-tile>
 <wc-tile icon="cpu" title="Built for AI agents" description="An MCP server, agent setup files and JSON checks so AI tools write valid docs." href="ai-and-agents/overview"></wc-tile>
 <wc-tile icon="globe" title="Static or cloud" description="Deploy anywhere as static files, or publish instantly with DocsLit Cloud." href="deployment/static-hosting"></wc-tile>
 <wc-tile icon="download" title="Easy migration" description="Move from Mintlify, Fern, GitBook, or MkDocs with a single command." href="migration/from-mintlify"></wc-tile>

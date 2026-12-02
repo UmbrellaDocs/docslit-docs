@@ -257,7 +257,7 @@ docslit mcp --print-config claude https://docs.docslit.com
 }
 ```
 
-Reader mode exposes four read-only tools:
+Reader mode exposes six read-only tools:
 
 | Tool | Arguments | Description |
 |---|---|---|
@@ -265,6 +265,12 @@ Reader mode exposes four read-only tools:
 | `list_pages` | `version` | Every page with `slug`, `title`, `description` and `group` |
 | `get_page` | `slug`, `version` | Full Markdown of one page. Absolute URLs are rejected |
 | `search_docs` | `query`, `limit` (1 to 25, default 8), `version` | Ranked pages with a section and a snippet. Uses `search-index.json`, falling back to `llms-full.txt` |
+| `get_code_examples` | `slug`, `language` (optional), `version` (optional) | The fenced code blocks of one page as JSON: `[{ language, code, title, meta }]`. The `language` filter is an exact, case-insensitive match |
+| `get_navigation` | `version` (optional) | The site's `sitemap.md`. On older sites without one, an outline built from `llms.txt` |
+
+Reader mode also offers two prompts, `answer_from_docs` (argument `question`) and `implement_with_docs` (argument `task`), and exposes each page of the default version as a resource at `docs://page/<slug>`.
+
+Reader mode follows the sub-indexes that [large sites](reading-agents#limits-for-large-sites) split `llms.txt` into, so the page list stays complete. The in-browser counterpart is [WebMCP](reading-agents#webmcp-tools), which gives an agent built into the browser similar search and read tools on the page itself.
 
 For versioned sites the `version` argument defaults to `default_version` from `.well-known/agent.json`.
 
@@ -276,7 +282,9 @@ Sites published to [DocsLit Cloud](../deployment/docslit-cloud) already serve an
 
 ## The generated mcp-server.js
 
-`docslit build` also writes a standalone `mcp-server.js` at the root of the output folder. It reads the built `.md` files and `search-index.json`, needs only Node.js, and offers `list_pages`, `get_page` and `search_docs`. Run it with `node dist/mcp-server.js`.
+`docslit build` also writes a standalone `mcp-server.js` at the root of the output folder. It reads the built `.md` files and `search-index.json`, needs only Node.js, and offers `list_pages`, `get_page`, `search_docs`, `get_code_examples` and `get_navigation`, plus the `answer_from_docs` and `implement_with_docs` prompts. Run it with `node dist/mcp-server.js`.
+
+It differs from `docslit mcp <url>` in two ways. It has no `get_docs_overview` tool and no resources. Its `get_navigation` returns `sitemap.md`, and falls back to a flat page list when the build has no `sitemap.md`, where the reader falls back to an outline built from `llms.txt`.
 
 It speaks newline-delimited JSON-RPC, the standard MCP stdio framing, and accepts protocol versions 2025-11-25, 2025-06-18, 2025-03-26 and 2024-11-05.
 

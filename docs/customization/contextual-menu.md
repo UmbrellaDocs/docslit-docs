@@ -28,8 +28,14 @@ Set `contextual` in `docslit.json` to a list. The first option is the main butto
 | `claude` | Opens Claude with a prompt that points at the published page | Yes |
 | `perplexity` | Opens Perplexity with a prompt that points at the published page | Yes |
 | `mcp` | Copies an `npx` command that installs the site's [MCP server](../ai-and-agents/mcp-server) | Yes |
+| `claude-code` | Opens Claude Code with a prompt that points at the published page (`claude://code/new?q=`) | Yes |
+| `codex` | Opens Codex with a prompt that points at the published page (`codex://threads/new?prompt=`) | Yes |
+| `cursor-mcp` | Installs the site's MCP server in Cursor with a `cursor://anysphere.cursor-deeplink/mcp/install` link | Yes |
+| `vscode-mcp` | Installs the site's MCP server in VS Code with a `vscode:mcp/install` link | Yes |
 
 The assistant options link to the published page, so they need `url` in `docslit.json`. Without it they are left out. The spellings `copy-page`, `view`, `view-as-markdown`, `markdown` and `add-mcp` are accepted as aliases.
+
+`claude-code`, `codex`, `cursor-mcp` and `vscode-mcp` are opt-in. The menu shows them as "Open in Claude Code", "Open in Codex", "Install MCP in Cursor" and "Install MCP in VS Code". The two install links add a server that runs `npx -y docslit mcp <site URL>`. The site URL includes `basePath`, and the server name is the slugified site name plus `-docs`. These links open the installed app instead of a new tab.
 
 If you do not set `contextual`, readers get `copy`, `chatgpt`, `claude` and `mcp`.
 

@@ -38,7 +38,7 @@ Every DocsLit project follows a simple, flat structure. There are no deeply nest
 
 <wc-fields header="Files">
 <wc-field name="docslit.json" type="file" required>
-Project configuration. Defines your site name, sidebar navigation, and optional versioning. This is the only required configuration file.
+Project configuration. Defines your site name, sidebar navigation, and optional versioning. It is optional: without it, DocsLit uses the folder name as the site name and an automatic sidebar.
 </wc-field>
 <wc-field name="docs/" type="directory" required>
 Contains all your Markdown documentation pages. Each `.md` file becomes a page on your site. The filename (without extension) is the page slug used in URLs.
@@ -53,6 +53,10 @@ Optional directory for custom Lit web components. Any `.js` file here is automat
 Generated output directory. Created when you run `docslit build`. Deploy this directory to any static hosting provider.
 </wc-field>
 </wc-fields>
+
+## Projects without a config file
+
+A project needs only a `docs/` folder of `.md` files. `build`, `dev`, `validate`, `lint` and `mcp` run without `docslit.json`, using an automatic sidebar (the same as `"sidebar": "auto"`) and the folder name as the site name. Commands that write config, such as `docslit new` and `docslit theme use`, need a real `docslit.json`. Without a `docs/` folder, the error tells you that a `docs/` folder also works. Run `docslit init` for a project with a config file.
 
 ## Configuration file
 

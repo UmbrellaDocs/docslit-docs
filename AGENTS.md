@@ -5,7 +5,7 @@ This project is a DocsLit site: Markdown pages in `docs/` with embeddable `<wc-*
 
 - Pages: `docs/**/*.md`. A page id is its path without `.md` (`guides/setup` is `docs/guides/setup.md`).
 - Sidebar: explicit, in `docslit.json`. New pages must be added to a group (`docslit new --group` does it). Groups: "Getting started", "AI & agents", "Writing content", "Components", "Customization", "Deployment", "Migration", "Integrations", "CLI reference", "Changelog".
-- Versioned docs (git-branch based): 0.2. Edit the branch for the version you mean to change.
+- Versioned docs (git-branch based): 0.3. Edit the branch for the version you mean to change.
 - Reusable snippets live in `docs/_reusables/` and are included with `<wc-include src="name.md" />`.
 - Commands: `docslit dev` (preview), `docslit build` (static site to `dist/`).
 
@@ -28,5 +28,5 @@ This project is a DocsLit site: Markdown pages in `docs/` with embeddable `<wc-*
 - Keep pages under about 2500 words and link to related pages with relative slugs (`[Setup](setup)`).
 - No TODO/TBD text in prose.
 
-Full reference: `npx docslit agents print author` (prints the complete component reference, generated from the CLI version you are running).
+Full reference: `npx docslit agents print author`, or read `.claude/skills/docslit-author/SKILL.md`.
 <!-- docslit:end -->

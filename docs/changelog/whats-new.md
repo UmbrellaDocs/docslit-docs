@@ -108,6 +108,10 @@ All notable changes to DocsLit, organized by release.
 **Mintlify compatibility mode:** run `docslit dev` or `docslit build` in a Mintlify repo with `docs.json` or `mint.json` and no `docslit.json`, and DocsLit converts it in the background and serves or builds the result. Pass `--no-compat` to turn it off. See [Try DocsLit without converting](../migration/from-mintlify#try-docslit-without-converting).
 </wc-update>
 
+<wc-update version="Unreleased" date="December 2026" type="fixed" tags="Fixed, Components">
+**Accessibility fixes in components:** dimmed walkthrough steps and code lines, `wc-versions`, `wc-page-meta`, the `wc-visibility` badge and the `minimal`, `outlined` and `danger` button variants meet WCAG AA contrast in both themes. File trees use the disclosure pattern instead of orphaned tree items, scrollable tables are reachable with the keyboard, and the API playground's selects have labels. `wc-visibility` takes `audience` in place of `role`, which still works. Changelog tag filters have room below them, and `version="Unreleased"` no longer shows as "vUnreleased". See [Accessibility checks](../cli-reference/accessibility).
+</wc-update>
+
 <wc-update version="Unreleased" date="December 2026" type="fixed" tags="Fixed, CLI">
 **Playwright from your project:** `--pdf` and `check a11y` find Playwright and axe-core installed in your project when you run DocsLit with `npx`. See [Chapter PDF export](../deployment/chapter-pdf-export) and [Accessibility checks](../cli-reference/accessibility).
 </wc-update>

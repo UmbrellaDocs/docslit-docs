@@ -42,7 +42,7 @@ All navigation, search, and theme switching work without a server or internet co
 | Sitemap | Yes | No |
 | Search | Yes | Yes |
 | llms.txt | Yes | No |
-| External requests | Google Fonts | None |
+| External requests | None (Mermaid and analytics only if you use them) | None |
 
 <wc-callout type="info" title="Use static for production, offline for distribution">
 Static builds are better for production websites because they produce SEO-friendly pages and sitemaps. Offline builds are best for distributing docs in environments without internet access.
@@ -52,7 +52,7 @@ Static builds are better for production websites because they produce SEO-friend
 
 Offline builds are hardened for safe use in restricted environments:
 
-- **No inline event handlers** — all interactivity uses event delegation instead of `onclick`/`oninput` attributes, making the output compatible with strict Content Security Policies
+- **No inline event handlers** — all interactivity uses event delegation instead of `onclick`/`oninput` attributes, making the output compatible with strict Content Security Policies. Static builds work the same way and can add a policy themselves; see [Content Security Policy](content-security-policy)
 - **XSS protection** — all user-facing interpolated values (page IDs, navigation text) are HTML-escaped before insertion into the DOM
 - **No external requests** — Google Fonts and other external resources are excluded; the site makes zero network requests
 - **Self-contained** — all styles, components, and application logic are bundled inline; only page content and the search index are loaded as separate local files

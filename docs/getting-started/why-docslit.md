@@ -15,11 +15,11 @@ DocsLit is built for both. Pages are plain HTML that loads fast on any device, a
 
 ## The numbers
 
-These figures come from DocsLit 0.3.0 and from building this site, which has 66 pages.
+These figures come from building this site, which has 68 pages, with the current DocsLit.
 
 <wc-tiles>
-<wc-tile icon-name="package" title="57 KB per page" description="JavaScript a typical page loads, gzipped: Lit, the DocsLit core, the site shell and the components on the page."></wc-tile>
-<wc-tile icon-name="zap" title="1.5 s build" description="A full build of this 66-page site on a laptop. No webpack, no Vite, no framework compiler."></wc-tile>
+<wc-tile icon-name="package" title="50 KB per page" description="JavaScript a typical page loads, gzipped: Lit, the DocsLit core, the site shell and the components on the page."></wc-tile>
+<wc-tile icon-name="zap" title="Under 2 s build" description="A full build of this 68-page site on a laptop. No webpack, no Vite, no framework compiler."></wc-tile>
 <wc-tile icon-name="bot" title="0 plugins for agents" description="llms.txt, Markdown copies, agent.json and an MCP server come with every build."></wc-tile>
 <wc-tile icon="right-left" title="7 importers" description="Move from Mintlify, Fern, GitBook, MkDocs, Docusaurus, VitePress or Starlight with one command."></wc-tile>
 </wc-tiles>
@@ -36,7 +36,7 @@ Every kilobyte of JavaScript costs your readers twice: once to download it, and 
 
 | Framework | Client JS (gzipped) | React required | Hydration |
 |---|---|---|---|
-| DocsLit | 57 KB typical, 80 KB with every component | No | None |
+| DocsLit | 50 KB typical, 78 KB with every component | No | None |
 | Nextra 4 | 106 KB | Yes (React 19) | Full page |
 | Fumadocs | 161 KB | Yes (React 19) | Partial (RSC) |
 | Docusaurus 3 | 250 to 400 KB | Yes (React 18) | Full page |
@@ -46,19 +46,24 @@ Figures for other tools are approximate and change with the version and the site
 
 DocsLit keeps that number low by loading only what a page uses:
 
-- **Components load by family.** A page that has tabs and code blocks loads those two families and nothing else. The build adds a `modulepreload` link for each one, so the browser fetches them in parallel.
+- **Presentational components are rendered at build time.** Callouts, alerts, badges, cards, tiles, columns, frames, panels, asides, steps and indents are written into the page HTML when you build, so they look final before any JavaScript runs and need no component download. A page that uses only these loads no component code at all.
+- **Interactive components load by family.** A page that has tabs and code blocks loads those two families and nothing else. The build adds a `modulepreload` link for each one, so the browser fetches them in parallel.
 - **Block components render when they come near the viewport.** A long reference page doesn't pay for the content the reader hasn't scrolled to.
-- **Search loads on first use.** The 17 KB search engine downloads the first time a reader opens search, not on every page.
-- **Everything comes from your own site.** Lit ships in `docslit-vendor/`, so there's no CDN request. The one exception is Mermaid, which `wc-mermaid` loads only on pages that have a diagram.
+- **Search loads on first use.** The search dialog and its 17 KB search engine download the first time a reader opens search, or as soon as they point at the search button, not on every page. The sidebar filter loads when the reader first focuses it.
+- **Returning readers download nothing again.** Every asset has its content hash in its name (`docslit-core.0935cb9cac.js`), and the build tells hosts to cache these files for a year. A changed file gets a new name, so readers never see a stale copy.
+- **Everything comes from your own site.** Lit and the theme fonts ship with the site, so there's no CDN or Google Fonts request. The one exception is Mermaid, which `wc-mermaid` loads only on pages that have a diagram.
 
 Here's what a page loads:
 
 | File | What it does | Gzipped |
 |---|---|---|
-| `docslit-vendor/lit.js` | The Lit runtime, plus a 0.5 KB directive | 6.5 KB |
-| `docslit-core.js` | Shared code for every component | 5.3 KB |
-| `docslit-app.js` | The site shell: navigation, table of contents, theme and the search dialog | 19.3 KB |
-| `docslit-c-<family>.js` | One file per component family, only when the page uses it | 1.7 to 10.5 KB each |
+| `lit.js` | The Lit runtime, plus a 0.5 KB directive | 6.5 KB |
+| `docslit-core.js` | Shared code for every component | 5.7 KB |
+| `docslit-app.js` | The site shell: navigation, table of contents and theme | 15.6 KB |
+| `docslit-c-<family>.js` | One file per interactive component family, only when the page uses it | 1.8 to 10.7 KB each |
+| `docslit-h-search.js`, `docslit-h-filter.js` | The search dialog and the sidebar filter, only once a reader uses them | 2.8 KB and 1.2 KB |
+
+All of them sit in `docslit-assets/` under content-hashed names.
 
 For comparison, React and ReactDOM alone are about 45 KB gzipped, before a docs site adds its router, its components or a single word of content.
 
@@ -143,7 +148,7 @@ docslit validate --format json       # broken links, bad markup, each with a lin
 
 A React-based build runs a bundler, a JavaScript compiler, the MDX compiler and React's server renderer, and its build time grows with the size of the bundle graph. A new Docusaurus project installs more than 1,000 npm packages before you write a page.
 
-DocsLit renders Markdown to HTML with `unified`, `remark` and `rehype`, writes the files and stops. This site's 66 pages build in about 1.5 seconds. DocsLit has 26 direct dependencies and installs about 300 packages in total. `docslit build --incremental` reuses unchanged pages, and the output is plain files that any static host can serve.
+DocsLit renders Markdown to HTML with `unified`, `remark` and `rehype`, writes the files and stops. This site's 68 pages build in under 2 seconds, including rendering presentational components to HTML. DocsLit has 26 direct dependencies and installs about 300 packages in total. `docslit build --incremental` reuses unchanged pages, and the output is plain files that any static host can serve.
 
 ## Included with every site
 

@@ -116,6 +116,8 @@ Set to `true` to generate an Open Graph image for every page at build time. Off 
 <wc-field name="build" type="object">
 Build switches, equivalent to the `docslit build` flags. `ogImages` (default `false`) turns OG images on. `searchIndex`, `llmsTxt`, `mcp` and `sitemap` (default `true`) turn a generator off when `false`. `cache` (default `false`) enables incremental builds. See [Commands](../cli-reference/commands#faster-builds).
 
+`prerender` (default `true`) renders presentational components such as callouts, cards and steps into the HTML at build time; set it to `false` to render every component in the browser. `csp` (default `false`) adds a Content-Security-Policy to every page; see [Content Security Policy](../deployment/content-security-policy).
+
 ```json
 { "build": { "ogImages": true, "searchIndex": true, "llmsTxt": true, "mcp": true, "sitemap": true, "cache": true } }
 ```
@@ -162,8 +164,11 @@ LLM-friendly site index following the llmstxt.org specification. Lists all pages
 <wc-field name="llms-full.txt" type="file">
 Complete documentation corpus as plain text. AI agents can consume your entire docs in one request.
 </wc-field>
+<wc-field name="docslit-assets/" type="directory">
+The files pages load: the stylesheet, the app script, the component modules, Lit and the theme fonts. Each name includes a hash of the file's content (`docslit-core.0935cb9cac.js`), so hosts can cache them for a year; a changed file gets a new name. The site makes no CDN request for Lit or fonts and always runs the Lit version DocsLit was tested with.
+</wc-field>
 <wc-field name="docslit-vendor/" type="directory">
-The Lit runtime the components use, copied from the DocsLit package. Pages load it from here, so the site makes no CDN request for Lit and always runs the Lit version DocsLit was tested with.
+Plain-named copies of the Lit runtime, kept along with `docslit.css`, `docslit-app.js` and `docslit.js` for anything that links them directly. Pages themselves use `docslit-assets/`.
 </wc-field>
 <wc-field name="robots.txt" type="file">
 Allows all major search engines and AI crawlers by default and points them at `sitemap.xml`.

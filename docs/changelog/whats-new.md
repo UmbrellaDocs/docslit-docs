@@ -10,6 +10,16 @@ readtime: 5 min read
 
 All notable changes to DocsLit, organized by release.
 
+## Unreleased
+
+<wc-update version="Unreleased" date="December 2026" type="added" tags="Added, Performance">
+**Faster pages:** presentational components (callouts, cards, steps and similar) render to HTML at build time and need no JavaScript; `"build": { "prerender": false }` turns this off. Assets get content-hashed names and a one-year cache rule, theme fonts are self-hosted, and search and the sidebar filter load on first use. A typical page now loads 50 KB of JavaScript instead of 57 KB. See [Asset caching](../deployment/static-hosting#asset-caching).
+</wc-update>
+
+<wc-update version="Unreleased" date="December 2026" type="added" tags="Added, Deployment">
+**Content Security Policy:** `"build": { "csp": true }` adds a hash-based `script-src` policy to every page. Pages no longer use inline event handlers, and Ctrl or Cmd-click on sidebar links now opens a new tab. See [Content Security Policy](../deployment/content-security-policy).
+</wc-update>
+
 ## 0.3.0 (2026-12-02)
 
 <wc-update version="0.3.0" date="December 2026" type="added" tags="Added, Agents">

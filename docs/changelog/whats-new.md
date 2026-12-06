@@ -20,6 +20,10 @@ Changes that are not yet in a release. Each release line has its own page.
 **Content Security Policy:** `"build": { "csp": true }` adds a hash-based `script-src` policy to every page. Pages no longer use inline event handlers, and Ctrl or Cmd-click on sidebar links now opens a new tab. See [Content Security Policy](../deployment/content-security-policy).
 </wc-update>
 
+<wc-update version="Unreleased" date="December 2026" type="fixed" tags="Fixed, CLI">
+**Invalid frontmatter:** `validate` and `build` no longer crash on frontmatter that isn't valid YAML, and `lint` no longer passes it. All three report a `frontmatter-invalid` error with the line and a fix, such as quoting a value that contains `: `. See [Frontmatter](../writing-content/frontmatter#quote-values-that-contain-a-colon).
+</wc-update>
+
 ## Releases
 
 <wc-tiles cols="3">

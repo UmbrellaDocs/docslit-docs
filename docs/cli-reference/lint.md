@@ -37,7 +37,7 @@ A page that passes looks like this:
 
 ## Rules
 
-Every rule has a level of `info`, `warning` or `error`. No rule is an error by default, so `lint` fails only with `--strict` or after you raise a rule.
+Every rule has a level of `info`, `warning` or `error`. No rule is an error by default, so `lint` fails only with `--strict` or after you raise a rule. The exception is a page whose frontmatter isn't valid YAML: lint can't check it, so it reports a `frontmatter-invalid` error and exits with 1. See [Quote values that contain a colon](../writing-content/frontmatter#quote-values-that-contain-a-colon).
 
 | Rule | Default | Checks |
 |---|---|---|

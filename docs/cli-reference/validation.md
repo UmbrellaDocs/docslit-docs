@@ -38,6 +38,7 @@ Line numbers count from the first line of the file, including the frontmatter, s
 | Duplicate slugs | Warning | Each page slug should appear only once in the sidebar |
 | Orphaned pages | Info | Markdown files in docs/ that are not listed in the sidebar. Pages with `sidebar: false` are skipped |
 | Includes and variables | Error or warning | `wc-include` targets, `wc-var` names and undefined `{{NAME}}` placeholders |
+| Frontmatter syntax | Error | The block between the `---` lines must be valid YAML (`frontmatter-invalid`). The issue names the line, and a value with an unquoted `: ` gets a fix with the value quoted. The other checks still run on the page |
 | Frontmatter keys | Info | Keys that are not in the [frontmatter schema](../writing-content/frontmatter) |
 | OpenAPI | Error or warning | Spec and overlay files exist, `wc-endpoint ref` values exist, and every operation is documented |
 | Theme | Error or warning | The theme, palette, preset, `appearance`, `strict` and `radius` values must be valid, and a theme file must exist and parse. Typos get the nearest name. Explicit colors that fail WCAG AA contrast are warnings (`theme-low-contrast`). See [Palettes and brand colors](../customization/palettes-and-brand#check-your-theme) |

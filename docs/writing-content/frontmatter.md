@@ -25,6 +25,17 @@ readtime: 3 min read
 Your content starts here.
 ```
 
+### Quote values that contain a colon
+
+YAML reads `: ` (a colon and a space) as the start of a new key, so a value that contains one must be quoted:
+
+```yaml
+description: Release notes for 0.3: agent skills          # invalid
+description: "Release notes for 0.3: agent skills"        # valid
+```
+
+`docslit validate`, `docslit lint` and `docslit build` report invalid frontmatter as a `frontmatter-invalid` error with the line number and the quoted value to use.
+
 ## Available fields
 
 Every key below is in the frontmatter JSON Schema, which `docslit validate` uses. Keys you do not set take their defaults. `snake_case` is the canonical spelling for the layout and visibility keys, and `kebab-case` and `camelCase` spellings are accepted too.

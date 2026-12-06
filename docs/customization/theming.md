@@ -158,7 +158,7 @@ Built for API reference: a dense 13.5px sidebar, a wide 760px column inside a 16
 
 - **Tabs.** Themes restyle the header tab bar: pills in `peppermint`, indicator tabs in `tonal`, underlines in the others. An explicit `layout.tabsStyle` overrides the theme's tab styling. Tabs placed in the sidebar keep the shared styling. See [Tabs and anchors](tabs-and-anchors).
 - **Layout settings win.** `layout.contentWidth`, `layout.sidebarWidth` and the other [layout settings](page-layout) override a theme's tokens. `peppermint` and `folio` turn on `layout.showDescription` by default.
-- **Fonts.** The Google Fonts link is added only for the active theme, and `default` keeps its original link. Offline builds load no remote font. Each font stack ends in system fonts and uses a metric-matched fallback face, so a late font swap does not shift the layout.
+- **Fonts.** Static builds serve the active theme's fonts from your own site (`docslit-assets/`), so pages make no request to Google Fonts. Each page preloads only the Latin file of its body font; other scripts, such as Cyrillic or Greek, download only when a page uses them. A custom theme whose fonts DocsLit doesn't bundle still loads them from Google Fonts. Offline builds load no remote font. Each font stack ends in system fonts and uses a metric-matched fallback face, so a late font swap does not shift the layout.
 - **Components.** Cards, callouts, tabs and code chrome read theme tokens. Themes cannot style inside a component's shadow DOM beyond those tokens.
 
 ## Accessibility

@@ -166,11 +166,26 @@ Pattern redirects and the agent headers depend on files that only some hosts rea
 | Vercel | Yes, from `vercel.json` | Yes, from `vercel.json` |
 | GitHub Pages | No. Exact redirects still work through HTML redirect pages | No |
 
-Headers include `noindex` on `.md` files, the `Link` discovery header and `Content-Signal`. See [How agents read your site](../ai-and-agents/reading-agents#http-headers-and-discovery) and [Redirects](../customization/site-chrome#redirects).
+Headers include `noindex` on `.md` files, the `Link` discovery header, `Content-Signal` and the long-lived caching rule for `docslit-assets/`. See [How agents read your site](../ai-and-agents/reading-agents#http-headers-and-discovery) and [Redirects](../customization/site-chrome#redirects).
 
 GitHub Pages runs Jekyll by default, which hides folders that start with a dot. The build writes an empty `.nojekyll` file so `.well-known/`, including `agent.json` and published skills, is served.
 
 If you set `basePath`, `.well-known/` sits under that subpath, where discovery tools that only check the domain root won't find it. See [the limitation on the skills page](../ai-and-agents/agent-skills#limitation-with-basepath).
+
+## Asset caching
+
+Pages load their stylesheet, scripts, Lit and fonts from `docslit-assets/`. Every file there has a hash of its content in its name, so a changed file always gets a new name. The build writes a rule to `_headers` (Netlify, Cloudflare Pages) and `vercel.json` (Vercel) that caches these files for a year:
+
+```text title="_headers"
+/docslit-assets/*
+  Cache-Control: public, max-age=31536000, immutable
+```
+
+Returning readers then load pages without asking the server whether any asset changed. HTML pages keep your host's default caching, so a new deploy shows up right away. On GitHub Pages and S3, set the same header in your CDN if you can; the site works without it.
+
+## Content Security Policy
+
+Set `"build": { "csp": true }` to give every page a strict, hash-based `script-src` policy. See [Content Security Policy](content-security-policy).
 
 ## What gets deployed
 
@@ -180,6 +195,7 @@ Every build produces these files:
 |---|---|
 | `index.html` | Redirect to the first page, with a canonical link to it |
 | `{slug}.html` | Pre-rendered pages for SEO |
+| `docslit-assets/` | Stylesheet, scripts, Lit and fonts under content-hashed names |
 | `{slug}.md` | Raw Markdown for programmatic access |
 | `search-index.json` | Client-side full-text search |
 | `sitemap.xml` | Search engine sitemap |

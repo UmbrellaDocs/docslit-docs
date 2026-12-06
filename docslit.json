@@ -5,7 +5,7 @@
   "description": "Documentation for DocsLit — build beautiful docs with Markdown and web components",
   "editUrl": "https://www.draftview.app/edit?url=https://github.com/UmbrellaDocs/docslit-docs/blob/main/docs",
   "announcement": {
-    "message": "DocsLit v0.3.0 is out: agent skills and discovery, zero-config projects, accessibility checks, and faster pages. <a href=\"changelog/whats-new\">See what's new</a>",
+    "message": "DocsLit v0.3.0 is out: agent skills and discovery, zero-config projects, accessibility checks, and faster pages. <a href=\"changelog/v0-3\">See what's new</a>",
     "type": "info"
   },
   "sidebar": [
@@ -87,6 +87,7 @@
       "group": "Deployment",
       "pages": [
         "deployment/static-hosting",
+        "deployment/content-security-policy",
         "deployment/chapter-pdf-export",
         "deployment/offline-builds",
         "deployment/docslit-cloud"
@@ -123,7 +124,10 @@
     {
       "group": "Changelog",
       "pages": [
-        "changelog/whats-new"
+        "changelog/whats-new",
+        "changelog/v0-3",
+        "changelog/v0-2",
+        "changelog/v0-1"
       ]
     }
   ],

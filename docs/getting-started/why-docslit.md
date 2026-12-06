@@ -46,7 +46,7 @@ Figures for other tools are approximate and change with the version and the site
 
 DocsLit keeps that number low by loading only what a page uses:
 
-- **Presentational components are rendered at build time.** Callouts, alerts, badges, cards, tiles, columns, frames, panels, asides, steps and indents are written into the page HTML when you build, so they look final before any JavaScript runs and need no component download. A page that uses only these loads no component code at all.
+- **Presentational components are rendered at build time.** Callouts, alerts, badges, cards, tiles, columns, frames, panels, asides, steps and indents are written into the page HTML when you build, so they look final before any JavaScript runs and need no component download. A page that uses only these loads no component code and no Lit: its only JavaScript is the 15.6 KB site shell.
 - **Interactive components load by family.** A page that has tabs and code blocks loads those two families and nothing else. The build adds a `modulepreload` link for each one, so the browser fetches them in parallel.
 - **Block components render when they come near the viewport.** A long reference page doesn't pay for the content the reader hasn't scrolled to.
 - **Search loads on first use.** The search dialog and its 17 KB search engine download the first time a reader opens search, or as soon as they point at the search button, not on every page. The sidebar filter loads when the reader first focuses it.
